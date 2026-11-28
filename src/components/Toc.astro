@@ -20,34 +20,62 @@ const panelId = mobile ? "mobile-toc-panel" : "desktop-toc-panel";
 
 {
   items.length > 0 && (
-    <article-toc
+    <div
       class:list={[
-        "article-toc",
-        mobile ? "mobile-toc lg:hidden" : "desktop-toc",
+        "text-sm text-slate-300",
+        mobile
+          ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-4 z-45 w-[min(22rem,calc(100%-5rem))] lg:hidden"
+          : "sticky top-30 mt-5 block",
       ]}
+      data-article-toc
       data-mobile={String(mobile)}
       data-pagefind-ignore
     >
-      <details open={!mobile}>
-        <summary aria-controls={panelId}>
+      <details
+        open={!mobile}
+        class:list={[
+          "group",
+          mobile &&
+            "rounded-lg border border-white/15 bg-neutral-900 shadow-[0_8px_30px_rgb(0_0_0/0.3)]",
+        ]}
+      >
+        <summary
+          aria-controls={panelId}
+          aria-expanded={!mobile}
+          class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 py-3 font-semibold text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-400 [&::-webkit-details-marker]:hidden"
+        >
           <List size={18} aria-hidden="true" />
           <span>{title}</span>
-          <ChevronDown size={16} className="toc-chevron" aria-hidden="true" />
+          <ChevronDown
+            size={16}
+            className="ml-auto transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
         </summary>
         <nav
           id={panelId}
           aria-label={title}
+          class:list={[
+            "overflow-y-auto overscroll-contain border-t border-white/10",
+            mobile
+              ? "max-h-[min(55dvh,calc(100dvh-11rem))]"
+              : "max-h-[calc(100dvh-11rem)]",
+          ]}
           data-blog-toc-nav
           data-lenis-prevent
         >
-          <ol data-blog-toc>
+          <ol class="m-0 flex list-none flex-col gap-2 py-2" data-blog-toc>
             {items.map((item) => (
               <li>
                 <a
-                  class="toc-link"
+                  class:list={[
+                    "sh-toc-link block rounded-lg py-2 pe-4 leading-normal [overflow-wrap:anywhere] transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-400 aria-[current=location]:border-green-500 aria-[current=location]:bg-green-500/12 aria-[current=location]:font-semibold aria-[current=location]:text-green-400 motion-reduce:transition-none",
+                    ["ps-4", "ps-7", "ps-10", "ps-13", "ps-16", "ps-19"][
+                      Math.min(5, item.depth - minDepth)
+                    ],
+                  ]}
                   href={`#${encodeURIComponent(item.slug)}`}
                   data-heading-slug={item.slug}
-                  style={`padding-inline-start: ${1 + (item.depth - minDepth) * 0.75}rem;`}
                 >
                   {item.text.replace("#", "").trim()}
                 </a>
@@ -56,7 +84,7 @@ const panelId = mobile ? "mobile-toc-panel" : "desktop-toc-panel";
           </ol>
         </nav>
       </details>
-    </article-toc>
+    </div>
   )
 }
 
@@ -65,95 +93,39 @@ const panelId = mobile ? "mobile-toc-panel" : "desktop-toc-panel";
 </script>
 
 <style>
-  .article-toc {
-    color: #cbd5e1;
-    font-size: 0.875rem;
+  /* Table of Contents - Active Indicator */
+
+  [data-article-toc] .sh-toc-link {
+    position: relative;
   }
 
-  .desktop-toc {
-    display: block;
-    position: sticky;
-    top: 7.5rem;
-    margin-top: 1.25rem;
+  [data-article-toc] .sh-toc-link::before {
+    content: "";
+    position: absolute;
+
+    left: 0.4rem;
+    top: 50%;
+
+    width: 2px;
+    height: 20px;
+
+    border-radius: 9999px;
+    background-color: var(--color-green-500, #22c55e);
+
+    opacity: 0;
+    transform: translateY(-50%);
+
+    transition: opacity 150ms ease;
   }
 
-  .mobile-toc {
-    position: fixed;
-    left: 1rem;
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    z-index: 45;
-    width: min(22rem, calc(100% - 5rem));
+  /* Active heading */
+  [data-article-toc] .sh-toc-link[aria-current="location"]::before {
+    opacity: 1;
   }
 
-  .mobile-toc details {
-    border: 1px solid rgb(255 255 255 / 0.15);
-    border-radius: 0.5rem;
-    background: #171717;
-    box-shadow: 0 8px 30px rgb(0 0 0 / 0.3);
-  }
-
-  summary {
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.75rem 1rem;
-    cursor: pointer;
-    list-style: none;
-    color: white;
-    font-weight: 600;
-  }
-
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  .toc-chevron {
-    margin-left: auto;
-  }
-  nav {
-    max-height: min(55dvh, calc(100dvh - 11rem));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    border-top: 1px solid rgb(255 255 255 / 0.1);
-  }
-
-  .desktop-toc nav {
-    max-height: calc(100dvh - 11rem);
-  }
-  ol {
-    margin: 0;
-    padding: 0.5rem 0;
-    list-style: none;
-  }
-  .toc-link {
-    display: block;
-    padding: 0.65rem 1rem;
-    border-inline-start: 3px solid transparent;
-    overflow-wrap: anywhere;
-    line-height: 1.5;
-    transition:
-      color 150ms,
-      background-color 150ms,
-      border-color 150ms;
-  }
-
-  .toc-link:hover {
-    color: white;
-    background: rgb(255 255 255 / 0.05);
-  }
-  .toc-link.active {
-    color: #4ade80;
-    background: rgb(34 197 94 / 0.12);
-    border-inline-start-color: #22c55e;
-    font-weight: 600;
-  }
-
-  :is(summary, .toc-link):focus-visible {
-    outline: 2px solid #4ade80;
-    outline-offset: -2px;
-  }
+  /* Respect reduced motion preferences */
   @media (prefers-reduced-motion: reduce) {
-    .toc-link {
+    [data-article-toc] .sh-toc-link::before {
       transition: none;
     }
   }
