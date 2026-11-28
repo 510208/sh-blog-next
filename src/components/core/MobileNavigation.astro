@@ -31,14 +31,83 @@ import config from "@shConfig";
 </details>
 
 <script>
+  const transitions = new WeakMap<
+    HTMLDetailsElement,
+    { animation: Animation; opening: boolean }
+  >();
+
+  function setMenuOpen(menu: HTMLDetailsElement, opening: boolean) {
+    const panel = menu.querySelector<HTMLElement>("#mobile-navigation-links");
+    const summary = menu.querySelector("summary");
+    if (!panel || !summary) return;
+
+    const previous = transitions.get(menu);
+    if (previous?.opening === opening || (!previous && menu.open === opening)) {
+      return;
+    }
+
+    // 快速連點時從目前畫面接續動畫，避免取消動畫後突然跳回起點。
+    const current = menu.open ? getComputedStyle(panel) : null;
+    const from = {
+      opacity: current?.opacity ?? "0",
+      transform: current?.transform ?? "translateY(-8px) scale(0.98)",
+    };
+    previous?.animation.cancel();
+    menu.open = true;
+    panel.inert = !opening;
+    summary.setAttribute("aria-expanded", String(opening));
+
+    const finish = () => {
+      menu.open = opening;
+      panel.inert = false;
+      transitions.delete(menu);
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+
+    const animation = panel.animate(
+      [
+        from,
+        opening
+          ? { opacity: "1", transform: "translateY(0) scale(1)" }
+          : { opacity: "0", transform: "translateY(-8px) scale(0.98)" },
+      ],
+      {
+        duration: opening ? 200 : 160,
+        easing: opening ? "cubic-bezier(0.16, 1, 0.3, 1)" : "ease-in",
+        fill: "both",
+      },
+    );
+    transitions.set(menu, { animation, opening });
+    animation.onfinish = () => {
+      if (transitions.get(menu)?.animation !== animation) return;
+      // 收合動畫完成後才移除 open，避免原生 details 立即隱藏內容。
+      finish();
+      animation.cancel();
+    };
+  }
+
   // 使用事件委派，Astro 換頁後仍可關閉選單，且不重複綁定監聽器。
   document.addEventListener("click", (event) => {
     const target = event.target;
+    if (!(target instanceof Element)) return;
+    const summary = target.closest("[data-mobile-navigation] > summary");
+    if (summary) {
+      event.preventDefault();
+      const menu = summary.parentElement as HTMLDetailsElement;
+      const opening = transitions.get(menu)?.opening ?? menu.open;
+      setMenuOpen(menu, !opening);
+      return;
+    }
+
     const menu = document.querySelector<HTMLDetailsElement>(
       "[data-mobile-navigation][open]",
     );
-    if (!menu || !(target instanceof Element)) return;
-    if (!menu.contains(target) || target.closest("a")) menu.open = false;
+    if (!menu) return;
+    if (!menu.contains(target) || target.closest("a")) setMenuOpen(menu, false);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -47,7 +116,26 @@ import config from "@shConfig";
       "[data-mobile-navigation][open]",
     );
     if (!menu) return;
-    menu.open = false;
+    setMenuOpen(menu, false);
     menu.querySelector("summary")?.focus();
   });
+
+  document.addEventListener("astro:before-swap", () => {
+    const menu = document.querySelector<HTMLDetailsElement>(
+      "[data-mobile-navigation]",
+    );
+    if (!menu) return;
+    transitions.get(menu)?.animation.cancel();
+    transitions.delete(menu);
+    menu.open = false;
+    menu.querySelector("summary")?.setAttribute("aria-expanded", "false");
+    const panel = menu.querySelector<HTMLElement>("#mobile-navigation-links");
+    if (panel) panel.inert = false;
+  });
 </script>
+
+<style>
+  #mobile-navigation-links {
+    transform-origin: top center;
+  }
+</style>
