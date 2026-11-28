@@ -13,6 +13,7 @@ import { satteriMdastAdmonition } from "./src/plugins/satteri-mdast-admonition.m
 import { satteriMdastReadingTime } from "./src/plugins/satteri-mdast-reading-time.mjs";
 import { satteriMdastPangu } from "./src/plugins/satteri-mdast-pangu.mjs";
 import { satteriMdastKatex } from "./src/plugins/satteri-mdast-katex.mjs";
+import { satteriHastMermaid } from "./src/plugins/satteri-hast-mermaid.mjs";
 
 import shikiCodeMetadata from "./src/plugins/shiki-code-metadata.mjs";
 
@@ -61,6 +62,7 @@ export default defineConfig({
   },
 
   markdown: {
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid", "math"] },
     shikiConfig: {
       // 添加 Shiki transformer 來處理代碼區塊的 metadata
       transformers: [shikiCodeMetadata()],
@@ -73,7 +75,7 @@ export default defineConfig({
         satteriMdastReadingTime,
         satteriMdastPangu, // You can disable Pangu.js plugin there by removing it from this array or commenting it out if you needed
       ],
-      hastPlugins: [satteriHastCitation, satteriHastSpoiler],
+      hastPlugins: [satteriHastMermaid, satteriHastCitation, satteriHastSpoiler],
     }),
   },
 });
