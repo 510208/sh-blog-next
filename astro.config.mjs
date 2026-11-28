@@ -12,6 +12,7 @@ import { satteriHastSpoiler } from "./src/plugins/satteri-mdast-spoiler.mjs";
 import { satteriMdastAdmonition } from "./src/plugins/satteri-mdast-admonition.mjs";
 import { satteriMdastReadingTime } from "./src/plugins/satteri-mdast-reading-time.mjs";
 import { satteriMdastPangu } from "./src/plugins/satteri-mdast-pangu.mjs";
+import { satteriMdastKatex } from "./src/plugins/satteri-mdast-katex.mjs";
 
 import shikiCodeMetadata from "./src/plugins/shiki-code-metadata.mjs";
 
@@ -67,6 +68,7 @@ export default defineConfig({
     processor: satteri({
       features: { directive: true, math: true },
       mdastPlugins: [
+        satteriMdastKatex,
         satteriMdastAdmonition,
         satteriMdastReadingTime,
         satteriMdastPangu, // You can disable Pangu.js plugin there by removing it from this array or commenting it out if you needed
