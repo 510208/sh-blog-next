@@ -35,3 +35,4 @@ wrangler.jsonc
 public/_headers
 
 public/pagefind/*
+.commitsage/translations.json
