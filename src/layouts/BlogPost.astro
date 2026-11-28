@@ -48,6 +48,7 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
   title={`${title} ${SEPARATOR} ${config.title}`}
   description={description}
   coverImage={heroImage}
+  showCommentButton={config.behavior.commentConfig.enableComment !== "None"}
 >
   {config.behavior.mermaid.enable && (
     <div id="mermaid-settings" hidden data-settings={JSON.stringify(config.behavior.mermaid)} />
@@ -68,10 +69,10 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
     <article data-pagefind-body class="w-full max-w-full min-w-0 flex-1">
       <div>
         <!-- 文章資訊 -->
-        <div class="mb-4 flex gap-2" data-pagefind-ignore>
+        <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2" data-pagefind-ignore>
           <!-- 文章日期 -->
           <time
-            class="flex items-center gap-1 text-sm text-gray-500"
+            class="flex flex-wrap items-center gap-1 text-sm text-gray-500"
             data-pagefind-meta={`date:{${pubDate.toISOString().split("T")[0]}}`}
           >
             <CalendarDays size={20} />{i18n(I18nKey.post_released)}{" "}

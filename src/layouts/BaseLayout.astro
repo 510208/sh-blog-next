@@ -12,7 +12,12 @@ import "../styles/view-transitions.css";
 
 const LANG = config.lang || "zh-Hant";
 
-const { title, description, coverImage } = Astro.props;
+const {
+  title,
+  description,
+  coverImage,
+  showCommentButton = false,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -29,7 +34,7 @@ const { title, description, coverImage } = Astro.props;
     <Header />
     <slot />
     <Footer />
-    <StickyButtons />
+    <StickyButtons showCommentButton={showCommentButton} />
   </body>
 </html>
 
