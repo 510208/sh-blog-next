@@ -162,6 +162,9 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
       </div>
 
       <Comment />
+      {headings?.length > 0 && config.behavior.tableOfContents.enable && (
+        <Toc {headings} mobile />
+      )}
     </article>
 
     <!-- Sidebar -->
