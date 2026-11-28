@@ -2,15 +2,14 @@
 import ToComment from "./ToComment.astro";
 import ToTop from "./ToTop.astro";
 
-// 透過網址是否在/blog/ 判斷是否為部落格頁面
-const IS_BLOG = Astro.url.pathname.startsWith("/blog/");
+const { showCommentButton = false } = Astro.props;
 ---
 
 <div
-  class="fixed right-2 bottom-12 z-50 flex -translate-x-1/2 flex-col items-center gap-4 lg:right-8 lg:bottom-40 lg:translate-x-0 lg:-rotate-90 lg:flex-row-reverse"
+  class="pointer-events-none fixed right-2 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col items-center gap-2 [&>*]:pointer-events-auto"
 >
   <ToTop />
 
-  <!-- 只在部落格頁面顯示留言按鈕 -->
-  {IS_BLOG && <ToComment />}
+  <!-- 僅在頁面實際有留言區時提供跳轉，避免文章列表出現無效按鈕。 -->
+  {showCommentButton && <ToComment />}
 </div>

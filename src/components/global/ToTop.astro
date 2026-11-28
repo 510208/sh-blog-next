@@ -9,13 +9,9 @@ const { class: className } = Astro.props;
   id="to-top-button"
   aria-label="Back to top"
   variant={"ghost"}
-  className={`invisible flex items-center justify-center rounded-lg opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 data-[show=true]:visible data-[show=true]:opacity-100 ${className}`}
+  className={`invisible flex size-11 items-center justify-center rounded-lg opacity-0 shadow-lg backdrop-blur-md transition-all duration-300 data-[show=true]:visible data-[show=true]:opacity-100 ${className ?? ""}`}
 >
-  <ArrowUp className="text-white lg:rotate-90" size={20} />
-  <span class="ml-4 hidden text-xs tracking-[0.3em] uppercase lg:block"
-    >Back to top</span
-  >
-  <div class="ml-2 hidden h-px w-10 bg-gray-300/50 lg:block"></div>
+  <ArrowUp className="text-white" size={20} />
 </Button>
 
 <script>
