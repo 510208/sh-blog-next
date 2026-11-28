@@ -11,19 +11,15 @@ export const satteriHastMermaid = defineHastPlugin({
     visit(node, ctx) {
       const code = node.children.find((child) => child.type === "element" && child.tagName === "code");
       if (!code?.properties.className?.includes("language-mermaid")) return;
-      // 保留原始碼與 meta，交由後續 Expressive Code 處理語法及行高亮。
+      // 原始碼只存於屬性，畫面僅呈現狀態與渲染後的流程圖。
       const wrapper = element("sh-mermaid", {
         className: ["sh-builtin-components"],
         dataCode: encodeURIComponent(ctx.textContent(code)),
       }, [
-        element("div", { className: ["mermaid-tabs"], role: "tablist", ariaLabel: "Mermaid" },
-          ["流程圖", "原始碼"].map((label, index) => element("button", {
-            type: "button", role: "tab", ariaSelected: index === 1 ? "true" : "false",
-            tabIndex: index === 1 ? 0 : -1, dataMermaidTab: index === 0 ? "diagram" : "source",
-          }, [{ type: "text", value: label }]))),
-        element("div", { dataMermaidDiagram: "", role: "tabpanel", tabIndex: 0, hidden: true }),
-        element("div", { dataMermaidSource: "", role: "tabpanel", tabIndex: 0 }, [node]),
-        element("p", { dataMermaidStatus: "", role: "status", ariaLive: "polite", hidden: true }),
+        element("div", { dataMermaidDiagram: "", tabIndex: 0 }),
+        element("p", { dataMermaidStatus: "", role: "status", ariaLive: "polite" }, [
+          { type: "text", value: "正在載入流程圖…" },
+        ]),
       ]);
       ctx.replaceNode(node, wrapper);
     },
