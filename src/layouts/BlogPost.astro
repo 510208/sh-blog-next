@@ -49,6 +49,9 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
   description={description}
   coverImage={heroImage}
 >
+  {config.behavior.mermaid.enable && (
+    <div id="mermaid-settings" hidden data-settings={JSON.stringify(config.behavior.mermaid)} />
+  )}
   <!-- 內容 -->
   <Hero backgroundImage={heroImage || DEFAULT_POST_IMAGE}>
     <!-- Left: Main heading -->
@@ -229,3 +232,27 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
   attachMediumZoom();
   // console.log("[Medium Zoom] ImagePacked component loaded");
 </script>
+
+<script>
+  if (document.querySelector("#mermaid-settings")) {
+    import("@/scripts/mermaid");
+  }
+</script>
+
+<style is:global>
+  sh-mermaid {
+    display: block;
+    min-width: 0;
+    margin-block: 1.5rem;
+  }
+
+  sh-mermaid [data-mermaid-diagram] {
+    overflow-x: auto;
+  }
+
+  sh-mermaid svg {
+    display: block;
+    margin-inline: auto;
+    height: auto;
+  }
+</style>
