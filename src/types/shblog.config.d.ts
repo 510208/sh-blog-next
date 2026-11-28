@@ -68,6 +68,20 @@ interface UtterancesConfig {
 }
 
 interface Behavior {
+  mermaid: {
+    enable: boolean;
+    theme: "default" | "dark" | "forest" | "neutral" | "base";
+    securityLevel: "strict" | "loose" | "antiscript" | "sandbox";
+    htmlLabels: boolean;
+  };
+  katex: {
+    enable: boolean;
+    throwOnError: boolean;
+    strict: "ignore" | "warn" | "error";
+    trust: boolean;
+    output: "html" | "mathml" | "htmlAndMathml";
+    macros: Record<string, string>;
+  };
   commentConfig: {
     enableComment: "None" | "Giscus" | "Utterances";
     giscusConfig: GiscusConfig;

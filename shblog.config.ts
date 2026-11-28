@@ -1,4 +1,4 @@
-import { defineConfig } from "@/utils/define-config";
+import { defineConfig } from "./src/utils/define-config";
 
 //
 //    ______ _____  __             __   _  __        _____
@@ -426,6 +426,21 @@ import { defineConfig } from "@/utils/define-config";
 
 const config = defineConfig({
   behavior: {
+    // 修改渲染設定後請重新建置；enable 關閉時保留原始語法。
+    mermaid: {
+      enable: true,
+      theme: "dark", // default、dark、forest、neutral、base
+      securityLevel: "strict",
+      htmlLabels: false,
+    },
+    katex: {
+      enable: true,
+      throwOnError: true, // 公式語法錯誤時中止建置
+      strict: "warn",
+      trust: false,
+      output: "htmlAndMathml",
+      macros: {}, // 自訂 LaTeX 指令，例如 { "\\RR": "\\mathbb{R}" }
+    },
     commentConfig: {
       enableComment: "Giscus",
       giscusConfig: {

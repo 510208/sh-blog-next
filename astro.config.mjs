@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import blogConfig from "./shblog.config.ts";
 
 import { satteri } from "@astrojs/markdown-satteri";
 
@@ -70,12 +71,16 @@ export default defineConfig({
     processor: satteri({
       features: { directive: true, math: true },
       mdastPlugins: [
-        satteriMdastKatex,
+        satteriMdastKatex(blogConfig.behavior.katex),
         satteriMdastAdmonition,
         satteriMdastReadingTime,
         satteriMdastPangu, // You can disable Pangu.js plugin there by removing it from this array or commenting it out if you needed
       ],
-      hastPlugins: [satteriHastMermaid, satteriHastCitation, satteriHastSpoiler],
+      hastPlugins: [
+        ...(blogConfig.behavior.mermaid.enable ? [satteriHastMermaid] : []),
+        satteriHastCitation,
+        satteriHastSpoiler,
+      ],
     }),
   },
 });
