@@ -1,0 +1,53 @@
+---
+import { Menu } from "lucide-react";
+import config from "@shConfig";
+---
+
+<details class="sm:hidden" data-mobile-navigation>
+  <summary
+    class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 text-sm text-white [&::-webkit-details-marker]:hidden"
+    aria-controls="mobile-navigation-links"
+  >
+    <Menu size={20} aria-hidden="true" />
+    <span>選單</span>
+  </summary>
+  <div
+    id="mobile-navigation-links"
+    class="absolute top-full right-0 left-0 mt-2 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-lg border border-white/10 bg-neutral-950 p-2 shadow-lg"
+    data-lenis-prevent
+  >
+    {
+      config.navBar.links.map((link) => (
+        <a
+          href={link.href}
+          class="flex min-h-11 items-center gap-3 px-3 py-2 text-sm [overflow-wrap:anywhere] text-white hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-green-400"
+        >
+          <link.icon size={18} className="shrink-0" aria-hidden="true" />
+          <span class="min-w-0">{link.title}</span>
+        </a>
+      ))
+    }
+  </div>
+</details>
+
+<script>
+  // 使用事件委派，Astro 換頁後仍可關閉選單，且不重複綁定監聽器。
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    const menu = document.querySelector<HTMLDetailsElement>(
+      "[data-mobile-navigation][open]",
+    );
+    if (!menu || !(target instanceof Element)) return;
+    if (!menu.contains(target) || target.closest("a")) menu.open = false;
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const menu = document.querySelector<HTMLDetailsElement>(
+      "[data-mobile-navigation][open]",
+    );
+    if (!menu) return;
+    menu.open = false;
+    menu.querySelector("summary")?.focus();
+  });
+</script>
