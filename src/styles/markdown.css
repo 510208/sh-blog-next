@@ -16,6 +16,21 @@
 
 @layer markdown-content {
   #post-content {
+    /* 長網址可換行；表格、程式碼與公式保留各自的橫向捲動。 */
+    overflow-wrap: anywhere;
+
+    & pre,
+    & .katex {
+      overflow-wrap: normal;
+    }
+
+    & .katex-display {
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding-block: 0.25rem;
+    }
+
     /* #region 預設 */
     & > * {
       @apply mb-4;

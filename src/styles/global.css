@@ -47,8 +47,14 @@
 
 /* Global base styles */
 @layer base {
+  /* 固定導覽列上方預留錨點空間，避免跳轉後標題被遮住。 */
+  html {
+    scroll-padding-top: 6rem;
+  }
+
   body {
     @apply bg-neutral-950 font-sans text-white;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
   }
 }
 
