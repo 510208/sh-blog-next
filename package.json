@@ -55,6 +55,7 @@
     "lucide-react": "^1.7.0",
     "mdast-util-to-string": "^4.0.0",
     "medium-zoom": "^1.1.0",
+    "mermaid": "^12.4.0",
     "motion": "^12.36.0",
     "pangu": "7.2.0",
     "radix-ui": "^1.6.2",
