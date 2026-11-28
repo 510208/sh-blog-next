@@ -59,13 +59,13 @@ const tocTree = headings.reduce(
 <div id="toc" class="sticky top-30 z-40 mt-5" data-pagefind-ignore>
   {
     tocTree.length > 0 && (
-      <div class="flex h-full flex-col">
+      <div class="flex max-h-[calc(100dvh-8rem)] min-h-0 flex-col">
         <div class="border-b border-slate-700 px-4 py-3">
           <CardTitle className="text-white text-sm font-semibold tracking-wider bg-transparent">
             {i18n(I18nKey.post_toc_title)}
           </CardTitle>
         </div>
-        <nav class="flex-1 overflow-y-auto" data-blog-toc-nav>
+        <nav class="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-blog-toc-nav data-lenis-prevent>
           <ol class="py-2" data-blog-toc>
             {tocTree.map((item, index) => (
               <li class="group">

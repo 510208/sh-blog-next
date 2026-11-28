@@ -27,20 +27,16 @@ import { SearchIcon } from "@ui/animated/search";
 
 export function SearchDialog() {
   return (
-    <a
-      href="/search"
-      target="_blank"
-      rel="noopener noreferrer"
-      className="hidden sm:block"
+    <Button
+      asChild
+      variant="ghost"
+      size="icon"
+      className="size-10 shrink-0 rounded-lg border border-white/15 bg-neutral-950 hover:bg-neutral-900"
+      aria-label="Search"
     >
-      <Button
-        variant="ghost"
-        size="icon"
-        className="rounded-lg border border-white/15 bg-neutral-950 hover:bg-neutral-900"
-        aria-label="Search"
-      >
+      <a href="/search">
         <SearchIcon size={18} />
-      </Button>
-    </a>
+      </a>
+    </Button>
   );
 }
