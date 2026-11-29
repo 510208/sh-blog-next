@@ -3,6 +3,8 @@ import { ChevronDown, List } from "lucide-react";
 import config from "@shConfig";
 import I18nKey from "@i18n/i18nKey";
 import i18n from "@i18n/translation";
+import TocItems from "./TocItems.astro";
+import { buildTocTree } from "@/utils/toc-tree";
 
 interface Props {
   headings: Array<{ depth: number; slug: string; text: string }>;
@@ -10,7 +12,8 @@ interface Props {
 }
 
 const { headings, mobile = false } = Astro.props;
-const { minDepth, maxDepth, highlight } = config.behavior.tableOfContents;
+const { minDepth, maxDepth, highlight, expandDepth } =
+  config.behavior.tableOfContents;
 const items = headings.filter(
   ({ depth }) => depth >= minDepth && (maxDepth === -1 || depth <= maxDepth),
 );
@@ -65,24 +68,14 @@ const panelId = mobile ? "mobile-toc-panel" : "desktop-toc-panel";
           data-blog-toc-nav
           data-lenis-prevent
         >
-          <ol class="m-0 flex list-none flex-col gap-2 py-2" data-blog-toc>
-            {items.map((item) => (
-              <li>
-                <a
-                  class:list={[
-                    "sh-toc-link block rounded-lg py-2 pe-4 leading-normal [overflow-wrap:anywhere] transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-400 data-[active=true]:border-green-500 data-[active=true]:bg-green-500/12 data-[active=true]:font-semibold data-[active=true]:text-green-400 motion-reduce:transition-none",
-                    ["ps-4", "ps-7", "ps-10", "ps-13", "ps-16", "ps-19"][
-                      Math.min(5, item.depth - minDepth)
-                    ],
-                  ]}
-                  href={`#${encodeURIComponent(item.slug)}`}
-                  data-heading-slug={item.slug}
-                >
-                  {item.text.replace("#", "").trim()}
-                </a>
-              </li>
-            ))}
-          </ol>
+          <div class="py-2" data-blog-toc>
+            <TocItems
+              items={buildTocTree(items)}
+              {minDepth}
+              {expandDepth}
+              {panelId}
+            />
+          </div>
         </nav>
       </details>
     </div>
@@ -92,42 +85,3 @@ const panelId = mobile ? "mobile-toc-panel" : "desktop-toc-panel";
 <script>
   import "@/scripts/table-of-contents";
 </script>
-
-<style>
-  /* Table of Contents - Active Indicator */
-
-  [data-article-toc] .sh-toc-link {
-    position: relative;
-  }
-
-  [data-article-toc] .sh-toc-link::before {
-    content: "";
-    position: absolute;
-
-    left: 0.4rem;
-    top: 50%;
-
-    width: 2px;
-    height: 20px;
-
-    border-radius: 9999px;
-    background-color: var(--color-green-500, #22c55e);
-
-    opacity: 0;
-    transform: translateY(-50%);
-
-    transition: opacity 150ms ease;
-  }
-
-  /* Active heading */
-  [data-article-toc] .sh-toc-link[data-active="true"]::before {
-    opacity: 1;
-  }
-
-  /* Respect reduced motion preferences */
-  @media (prefers-reduced-motion: reduce) {
-    [data-article-toc] .sh-toc-link::before {
-      transition: none;
-    }
-  }
-</style>

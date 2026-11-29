@@ -175,6 +175,7 @@ const defaultConfig: ShBlogConfig = {
       highlight: "all",
       minDepth: 2,
       maxDepth: 4,
+      expandDepth: 3,
     },
 
     rss: {

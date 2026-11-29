@@ -97,6 +97,7 @@ interface Behavior {
     highlight: "first" | "all" | "none";
     minDepth: number;
     maxDepth: number;
+    expandDepth: -1 | 1 | 2 | 3 | 4 | 5 | 6;
   };
   // panguConfig: {
   //   enable: boolean;
