@@ -383,10 +383,11 @@ import { defineConfig } from "./src/utils/define-config";
 //       "你好！歡迎來到我的部落格\n這裡是我分享自己的生活與 Coding 日常的地方\n我是個自學程式語言的高中生，有時也會寫寫文章什麼的\n如果你也對這些東西有些興趣，歡迎關注我喔！",
 //     // 社交媒體連結
 //     links: [
-//       // socialMedia 的名稱請前往 https://simpleicons.org/ 上尋找，大小寫須完全吻合
+//       // socialMedia 請填寫 SocialLinks.astro 中 iconMap 的名稱，大小寫須完全吻合
+//       // 新增圖示請修改 src/components/core/SocialLinks.astro 的匯入與 iconMap，勿在設定檔匯入圖示元件
 //       // 如需使用自訂圖標，請提供圖標的完整 URL 或針對網站根目錄的相對路徑
 //       // {
-//       //   socialMedia: "Twitter",  // 社交媒體名稱
+//       //   socialMedia: "X",  // 圖示名稱
 //       //   url: "https://twitter.com/johndoe",  // 連結網址
 //       // },
 //       {
@@ -465,6 +466,35 @@ const config = defineConfig({
         lang: "zh-TW",
       },
     },
+  },
+
+  footer: {
+    // 社交媒體連結
+    links: [
+      // socialMedia 請填寫 SocialLinks.astro 中 iconMap 的名稱，大小寫須完全吻合
+      // 新增圖示請修改 src/components/core/SocialLinks.astro 的匯入與 iconMap，勿在設定檔匯入圖示元件
+      // 如需使用自訂圖標，請提供圖標的完整 URL 或針對網站根目錄的相對路徑
+      // {
+      //   socialMedia: "X",  // 圖示名稱
+      //   url: "https://twitter.com/johndoe",  // 連結網址
+      // },
+      {
+        socialMedia: "Threads",
+        url: "https://www.threads.com/@samhacker.xyz",
+      },
+      {
+        socialMedia: "Instagram",
+        url: "https://www.instagram.com/samhacker.xyz/",
+      },
+      {
+        socialMedia: "Github",
+        url: "https://github.com/510208",
+      },
+      {
+        socialMedia: "Bento",
+        url: "https://bento.me/510208",
+      },
+    ],
   },
 }); // 使用 defineConfig 函式定義設定，並提供部分覆蓋設定
 

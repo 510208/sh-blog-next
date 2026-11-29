@@ -294,9 +294,11 @@ The `description` is a text that will be displayed in the footer section of your
 
 The `links` array contains the social media links that will be displayed in the footer section of your website.
 
-- `socialMedia`: The name of the social media platform. This should correspond to a supported platform in the `simple-icons` library, which is used to display the appropriate icon for each link. You can find the available icons on the [Simple Icons website](https://simpleicons.org/). Make sure to use the exact name (case-sensitive) of the social media platform as it appears in the Simple Icons library.
+- `socialMedia`: A string matching a key in `iconMap` in `src/components/core/SocialLinks.astro` (case-sensitive). The built-in names are `Bento`, `Github`, `Githubpages`, `Instagram`, `Threads`, and `X`. For example, use `{ socialMedia: "Github", url: "https://github.com/yourprofile" }`.
 
-  If you want to use a custom icon that is not available in the Simple Icons library, you can provide the complete URL or a relative path to the icon image in your project. For example, you could use a custom icon by setting `socialMedia` to `/assets/logo/social_media/custom_icon.svg` and providing the corresponding URL for the link.
+  To add another icon, import its component from `simple-icons-astro` in `SocialLinks.astro` and add it to `iconMap`. You can also use your own string as a key, such as `GitHub: Github`. Do not import icon components into `shblog.config.ts`: this configuration is also loaded before Vite can process Astro components. Unknown names are skipped with a warning so they do not produce broken images.
+
+  To use a custom image, set `socialMedia` to an HTTP(S) URL or a path relative to the site root, such as `/assets/logo/social_media/custom_icon.svg`, and provide the corresponding `url` for the link. Image URLs can include query parameters and do not require a file extension.
 
 - `url`: The URL that the social media link points to. This should be a working URL that directs visitors to your profile on the respective social media platform. Make sure to include the full URL (e.g., "https://twitter.com/yourprofile") to ensure that the links work correctly.
 

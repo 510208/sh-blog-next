@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import type { InputPosition, Mapping } from "@giscus/react";
-import * as SimpleIcons from "simple-icons-astro";
+import type * as SimpleIcons from "simple-icons-astro";
 
 // 定義支援的語言類型
 type SupportedLanguage = "en" | "zh_tw";
@@ -135,7 +135,8 @@ interface TimeGreeting {
 }
 
 interface FooterLink {
-  socialMedia: SimpleIcons | string;
+  // 填寫 SocialLinks.astro 的 iconMap 名稱，或自訂圖片的網址與根目錄路徑。
+  socialMedia: string;
   url: string;
 }
 
