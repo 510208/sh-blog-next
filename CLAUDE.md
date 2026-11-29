@@ -22,7 +22,7 @@ This is an Astro v5 blog (sh-blog-next) with content collections, MDX support, R
 
 ### Content Collections System
 
-**Content Location:** `src/content/blog/` contains `.md` and `.mdx` files.
+**Content Location:** `src/content/blog/<post>/` contains `index.md` or `index.mdx` and all images used by that article. See `docs/CONTENT.md` for the Front Matter CMS workflow.
 
 **Schema Definition:** `src/content.config.ts` defines the `blog` collection with:
 - `loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' })`
@@ -40,7 +40,7 @@ const posts = await getCollection('blog');
 const { Content, headings } = await render(post);
 ```
 
-**Important:** Post IDs are derived from file names (e.g., `first-post.md` → id: `first-post`). URLs follow pattern `/blog/${post.id}/`.
+**Important:** Post IDs are derived from paths with the trailing `/index` removed (e.g., `first-post/index.md` → id: `first-post`). URLs follow pattern `/blog/${post.id}/`.
 
 ### Configuration Files
 
@@ -155,8 +155,8 @@ import { cn } from "@/lib/utils"; // alias import
 
 **Responsive Images:**
 - Use `astro:assets` with `<Image>` component for optimization
-- Store assets in `src/assets/` and reference with relative paths in frontmatter
-- Example: `heroImage: '../../assets/blog-placeholder-3.jpg'`
+- Store article images next to `src/content/blog/<post>/index.md` or `index.mdx` and reference with relative paths in frontmatter
+- Example: `heroImage: './cover.jpg'`
 
 **Public Assets:**
 - `public/` directory served as-is (fonts, favicon, default images)
@@ -166,14 +166,14 @@ import { cn } from "@/lib/utils"; // alias import
 
 **Create a Blog Post:**
 
-1. Add file to `src/content/blog/` (e.g., `my-new-post.md`)
+1. Create `src/content/blog/my-new-post/index.md` (or `index.mdx` with `type: mdx` for CMS), and place all article images in that folder
 2. Include required frontmatter:
 ```yaml
 ---
 title: "Post Title"
 description: "Brief description"
 pubDate: "Dec 11 2025"
-heroImage: "../../assets/my-image.jpg" # optional
+heroImage: "./my-image.jpg" # optional
 ---
 
 Your content here...
