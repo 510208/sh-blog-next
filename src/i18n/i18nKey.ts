@@ -1,4 +1,13 @@
 enum I18nKey {
+  series_empty_title = "series_empty_title",
+  series_empty_description = "series_empty_description",
+  series_articles = "series_articles",
+  series_choose = "series_choose",
+  series_view = "series_view",
+  series_previous = "series_previous",
+  series_next = "series_next",
+  series_position = "series_position",
+
   // 首頁
   home_recent_posts = "Recent Posts",
 

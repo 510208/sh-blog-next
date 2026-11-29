@@ -2,6 +2,17 @@ import Key from "../i18nKey";
 import type { Translation } from "../translation";
 
 export const en: Translation = {
+  // Series
+  [Key.series_empty_title]: "No series published yet",
+  [Key.series_empty_description]:
+    "New article series are on the way. Check back soon.",
+  [Key.series_articles]: "Articles in this series",
+  [Key.series_choose]: "Choose a series",
+  [Key.series_view]: "View series",
+  [Key.series_previous]: "Previous article",
+  [Key.series_next]: "Next article",
+  [Key.series_position]: "Article {current} of {total}",
+
   // Homepage
   [Key.home_recent_posts]: "Recent Posts",
 

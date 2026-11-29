@@ -2,6 +2,16 @@ import Key from "../i18nKey";
 import type { Translation } from "../translation";
 
 export const zh_TW: Translation = {
+  // 系列文章
+  [Key.series_empty_title]: "尚未發布文章系列",
+  [Key.series_empty_description]: "新的主題系列正在準備中，歡迎稍後回來看看。",
+  [Key.series_articles]: "系列文章",
+  [Key.series_choose]: "選擇文章系列",
+  [Key.series_view]: "查看系列介紹",
+  [Key.series_previous]: "上一篇",
+  [Key.series_next]: "下一篇",
+  [Key.series_position]: "第 {current} 篇，共 {total} 篇",
+
   // 首頁
   [Key.home_recent_posts]: "最近更新",
 
