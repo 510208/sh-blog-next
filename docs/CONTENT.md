@@ -38,11 +38,13 @@ Astro 會將 `my-post/index.md` 或 `my-post/index.mdx` 的 ID 解析為 `my-pos
 - **建立文章**：從 CMS 建立內容，選擇「文章」位置，內容類型選 `default`（Markdown）或 `mdx`。兩種類型都會建立獨立資料夾，內容檔分別為 `index.md`、`index.mdx`。
 - **編輯欄位**：可編輯標題、摘要、發布日期、更新日期、草稿、標籤、分類及封面。發布日期預設為目前時間，新文章預設為草稿。封面也用作 CMS 文章卡片的預覽圖片。
 - **貼上圖片**：開啟該篇文章的內容檔後貼上圖片，CMS 會將圖片存到目前文章的 page bundle，並插入相對路徑。
-- **上傳與選擇圖片**：媒體面板的根目錄為 `src/content/blog`，請先進入該篇文章的資料夾再上傳或選擇圖片，避免引用其他文章的檔案。
+- **上傳與選擇圖片**：先開啟該篇文章的 `index.md` 或 `index.mdx`，再使用 CMS 的「插入圖片」或封面圖片選擇器。文章圖片由 page bundle 機制管理；從媒體總覽瀏覽時，在「文章」群組選擇該篇文章的資料夾，再上傳或選擇圖片。
 - **預覽文章**：CMS 的啟動命令為 `pnpm dev`，預覽主機為 `http://localhost:4321`，文章預覽網址為 `/blog/<文章名稱>/`。若使用其他連接埠，請同步修改 `frontMatter.preview.host`。
 - **發布文章**：確認內容後取消「草稿」，再執行 `pnpm build`。草稿只會在開發環境顯示，不會出現在正式建置。
 
 使用 fnm 管理 Node.js 時，請先在終端機載入 fnm 環境並選用專案 `.nvmrc` 的版本，確認 `pnpm` 可用。
+
+`frontMatter.content.publicFolder` 設為 `public`，只表示網站公開資產的根目錄。文章圖片仍由 `pageBundle: true` 與 `frontMatter.content.pageFolders` 指定的文章資料夾提供，不需要把 `src/content/blog` 設為公開目錄。請勿為 page bundle 額外設定 `publicFolder.relative: true`，以免 CMS 插入時再次轉換已經相對於文章的圖片路徑。
 
 手動建立 MDX 文章時，在 frontmatter 加上 `type: mdx`，讓 CMS 使用 MDX 內容類型。Markdown 不指定 `type` 時使用 `default`。這個欄位只供 CMS 辨識，不會改變網站路由。
 
