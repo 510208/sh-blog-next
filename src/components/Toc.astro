@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { headings, mobile = false } = Astro.props;
-const { minDepth, maxDepth } = config.behavior.tableOfContents;
+const { minDepth, maxDepth, highlight } = config.behavior.tableOfContents;
 const items = headings.filter(
   ({ depth }) => depth >= minDepth && (maxDepth === -1 || depth <= maxDepth),
 );
@@ -28,6 +28,7 @@ const panelId = mobile ? "mobile-toc-panel" : "desktop-toc-panel";
           : "sticky top-30 mt-5 block",
       ]}
       data-article-toc
+      data-highlight={highlight}
       data-mobile={String(mobile)}
       data-pagefind-ignore
     >
@@ -69,7 +70,7 @@ const panelId = mobile ? "mobile-toc-panel" : "desktop-toc-panel";
               <li>
                 <a
                   class:list={[
-                    "sh-toc-link block rounded-lg py-2 pe-4 leading-normal [overflow-wrap:anywhere] transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-400 aria-[current=location]:border-green-500 aria-[current=location]:bg-green-500/12 aria-[current=location]:font-semibold aria-[current=location]:text-green-400 motion-reduce:transition-none",
+                    "sh-toc-link block rounded-lg py-2 pe-4 leading-normal [overflow-wrap:anywhere] transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-400 data-[active=true]:border-green-500 data-[active=true]:bg-green-500/12 data-[active=true]:font-semibold data-[active=true]:text-green-400 motion-reduce:transition-none",
                     ["ps-4", "ps-7", "ps-10", "ps-13", "ps-16", "ps-19"][
                       Math.min(5, item.depth - minDepth)
                     ],
@@ -119,7 +120,7 @@ const panelId = mobile ? "mobile-toc-panel" : "desktop-toc-panel";
   }
 
   /* Active heading */
-  [data-article-toc] .sh-toc-link[aria-current="location"]::before {
+  [data-article-toc] .sh-toc-link[data-active="true"]::before {
     opacity: 1;
   }
 

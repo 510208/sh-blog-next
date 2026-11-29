@@ -349,6 +349,8 @@ import { defineConfig } from "./src/utils/define-config";
 //     // 文章目錄設定
 //     tableOfContents: {
 //       enable: true, // 是否在文章頁面顯示目錄
+//       highlight: "all", // first：第一個可見標題；all：所有可見標題；none：不高亮。預設為 all
+//       // first 與 all 在視窗沒有標題時，會保留上一個章節的高亮
 //       minDepth: 2, // 顯示目錄的最小標題深度，例如 2 表示從 h2 開始顯示
 //       maxDepth: 4, // 顯示目錄的最大標題深度，例如 4 表示到 h4 結束顯示，-1 表示顯示到最後一層標題
 //     },

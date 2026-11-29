@@ -94,6 +94,7 @@ interface Behavior {
   enable404EasterEgg: boolean;
   tableOfContents: {
     enable: boolean;
+    highlight: "first" | "all" | "none";
     minDepth: number;
     maxDepth: number;
   };

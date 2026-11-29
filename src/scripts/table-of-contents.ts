@@ -1,12 +1,16 @@
 function initializeToc(root: HTMLElement) {
   const controller = new AbortController();
   const { signal } = controller;
+  const highlightMode = root.dataset.highlight ?? "all";
+
   let frame = 0;
   let animation: Animation | undefined;
   let targetOpen = false;
+
   const details = root.querySelector("details");
   const summary = root.querySelector("summary");
   const panel = root.querySelector<HTMLElement>("nav");
+
   if (!details || !summary || !panel) return () => {};
   targetOpen = details.open;
   summary.setAttribute("aria-expanded", String(details.open));
@@ -23,35 +27,60 @@ function initializeToc(root: HTMLElement) {
       (item): item is { link: HTMLAnchorElement; heading: HTMLElement } =>
         !!item.heading,
     );
-  let active: HTMLAnchorElement | undefined;
+  let active = new Set<HTMLAnchorElement>();
+  let current: HTMLAnchorElement | undefined;
 
   const update = () => {
     frame = 0;
-    const top =
-      (document.querySelector("header")?.getBoundingClientRect().bottom ?? 0) +
-      24;
+    const top = Math.max(
+      0,
+      document.querySelector("header")?.getBoundingClientRect().bottom ?? 0,
+    );
     const positions = headings.map((item) => ({
       ...item,
       rect: item.heading.getBoundingClientRect(),
     }));
-    // 優先標示視窗中最靠近閱讀起點的標題；長段落則延續上一個章節。
-    const visible = positions.find(
-      ({ rect }) => rect.top >= top && rect.top < innerHeight,
+    // 標題只要有部分出現在導覽列下方就高亮；長段落沒有可見標題時延續上一章節。
+    const visible = positions.filter(
+      ({ rect }) => rect.height > 0 && rect.bottom > top && rect.top < innerHeight,
     );
     const previous = positions.filter(({ rect }) => rect.top < top).at(-1);
-    const current = (visible ?? previous)?.link;
-    if (current === active) return;
-    active?.removeAttribute("aria-current");
-    current?.setAttribute("aria-current", "location");
-    active = current;
+    const candidates = visible.length > 0 ? visible : previous ? [previous] : [];
+    let highlighted = candidates;
+    if (highlightMode === "first") {
+      highlighted = candidates.slice(0, 1);
+    } else if (highlightMode === "none") {
+      highlighted = [];
+    }
+    const nextActive = new Set(highlighted.map(({ link }) => link));
+
+    for (const link of active) {
+      if (!nextActive.has(link)) link.removeAttribute("data-active");
+    }
+    for (const link of nextActive) {
+      if (!active.has(link)) link.setAttribute("data-active", "true");
+    }
+    active = nextActive;
+
+    // 多個可見章節共用高亮，但輔助技術的目前閱讀位置仍只指定一個。
+    const nextCurrent = candidates[0]?.link;
+    if (current !== nextCurrent) {
+      current?.removeAttribute("aria-current");
+      nextCurrent?.setAttribute("aria-current", "location");
+      current = nextCurrent;
+    }
   };
+
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(update);
   };
+
   window.addEventListener("scroll", schedule, { passive: true, signal });
   window.addEventListener("resize", schedule, { passive: true, signal });
   window.addEventListener("hashchange", schedule, { signal });
+
   document.addEventListener("astro:page-load", schedule, { signal });
+
   document.fonts.ready.then(() => {
     if (root.isConnected && !signal.aborted) schedule();
   });
@@ -65,6 +94,7 @@ function initializeToc(root: HTMLElement) {
     },
     { signal },
   );
+
   root.addEventListener(
     "click",
     (event) => {
@@ -79,6 +109,7 @@ function initializeToc(root: HTMLElement) {
     },
     { signal },
   );
+
   document.addEventListener(
     "click",
     (event) => {
@@ -91,6 +122,7 @@ function initializeToc(root: HTMLElement) {
     },
     { signal },
   );
+
   document.addEventListener(
     "keydown",
     (event) => {

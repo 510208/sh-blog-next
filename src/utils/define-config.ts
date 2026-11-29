@@ -123,6 +123,7 @@ const defaultConfig: ShBlogConfig = {
       securityLevel: "strict",
       htmlLabels: false,
     },
+
     katex: {
       enable: true,
       throwOnError: true,
@@ -131,6 +132,7 @@ const defaultConfig: ShBlogConfig = {
       output: "htmlAndMathml",
       macros: {},
     },
+
     commentConfig: {
       enableComment: "Giscus",
       giscusConfig: {
@@ -163,6 +165,7 @@ const defaultConfig: ShBlogConfig = {
 
     tableOfContents: {
       enable: true,
+      highlight: "all",
       minDepth: 2,
       maxDepth: 4,
     },
