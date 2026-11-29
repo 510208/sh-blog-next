@@ -26,7 +26,11 @@ import Tags from "@components/Tags.astro";
 import i18n from "@i18n/translation";
 import I18nKey from "@i18n/i18nKey";
 
+import SeriesNavigation from "@/components/series/SeriesNavigation.astro";
+import { getSeries } from "@/utils/series";
+
 interface Props {
+  postId?: string;
   title: string;
   description: string;
   pubDate: Date;
@@ -42,13 +46,18 @@ interface Props {
 
 const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
   Astro.props;
+const series = Astro.props.postId ? await getSeries() : [];
 ---
 
 <BaseLayout
   title={`${title} ${SEPARATOR} ${config.title}`}
   description={description}
   coverImage={heroImage}
+  showCommentButton={config.behavior.commentConfig.enableComment !== "None"}
 >
+  {config.behavior.mermaid.enable && (
+    <div id="mermaid-settings" hidden data-settings={JSON.stringify(config.behavior.mermaid)} />
+  )}
   <!-- 內容 -->
   <Hero backgroundImage={heroImage || DEFAULT_POST_IMAGE}>
     <!-- Left: Main heading -->
@@ -65,10 +74,10 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
     <article data-pagefind-body class="w-full max-w-full min-w-0 flex-1">
       <div>
         <!-- 文章資訊 -->
-        <div class="mb-4 flex gap-2" data-pagefind-ignore>
+        <div class="mb-4 flex flex-wrap items-center gap-x-3 gap-y-2" data-pagefind-ignore>
           <!-- 文章日期 -->
           <time
-            class="flex items-center gap-1 text-sm text-gray-500"
+            class="flex flex-wrap items-center gap-1 text-sm text-gray-500"
             data-pagefind-meta={`date:{${pubDate.toISOString().split("T")[0]}}`}
           >
             <CalendarDays size={20} />{i18n(I18nKey.post_released)}{" "}
@@ -157,7 +166,13 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
         <slot />
       </div>
 
+      {Astro.props.postId && (
+        <SeriesNavigation series={series} postId={Astro.props.postId} />
+      )}
       <Comment />
+      {headings?.length > 0 && config.behavior.tableOfContents.enable && (
+        <Toc {headings} mobile />
+      )}
     </article>
 
     <!-- Sidebar -->
@@ -231,50 +246,25 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
 </script>
 
 <script>
-  import katex from "katex";
+  if (document.querySelector("#mermaid-settings")) {
+    import("@/scripts/mermaid");
+  }
+</script>
 
-  function renderSatteriMath() {
-    // 搜尋所有被 Sätteri 標記為 language-math 的元素
-    const mathElements = document.querySelectorAll("code.language-math");
-
-    mathElements.forEach((el) => {
-      // 關鍵：textContent 會自動把被 Sätteri 錯誤逸出的字元還原成乾淨的原始 LaTeX 字串（例如 \frac）
-      const rawMath = el.textContent || "";
-
-      // 判斷是行內公式還是獨立區塊公式
-      const isDisplayMode =
-        el.classList.contains("math-display") ||
-        el.parentElement?.tagName === "PRE";
-
-      // 建立一個乾淨的容器，避免 KaTeX 的樣式與原生的 code/pre 樣式衝突
-      const container = document.createElement(isDisplayMode ? "div" : "span");
-      container.className = isDisplayMode
-        ? "katex-display-block"
-        : "katex-inline-block";
-
-      try {
-        // 呼叫 KaTeX 進行瀏覽器前端渲染
-        katex.render(rawMath, container, {
-          displayMode: isDisplayMode,
-          throwOnError: false, // 遇到錯的語法不崩潰，直接顯示紅字
-        });
-
-        // 取代原本的code標籤
-        // 如果是 display 區塊，連同外層的 pre 一起換掉，畫面才會乾淨
-        const targetToReplace =
-          isDisplayMode && el.parentElement?.tagName === "PRE"
-            ? el.parentElement
-            : el;
-        targetToReplace.replaceWith(container);
-      } catch (err) {
-        console.error("KaTeX 渲染失敗:", err);
-      }
-    });
+<style is:global>
+  sh-mermaid {
+    display: block;
+    min-width: 0;
+    margin-block: 1.5rem;
   }
 
-  // 網頁首頁載入完成時執行
-  document.addEventListener("DOMContentLoaded", renderSatteriMath);
+  sh-mermaid [data-mermaid-diagram] {
+    overflow-x: auto;
+  }
 
-  // 核心：若您在 Astro 7 有啟用 View Transitions（微調轉場），切換頁面時必須重新觸發渲染
-  document.addEventListener("astro:page-load", renderSatteriMath);
-</script>
+  sh-mermaid svg {
+    display: block;
+    margin-inline: auto;
+    height: auto;
+  }
+</style>

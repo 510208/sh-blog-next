@@ -1,6 +1,5 @@
-import { Newspaper, Handshake, Home, Info, Phone } from "lucide-react";
+import { Newspaper, Library, Handshake, Home, Info, Phone } from "lucide-react";
 import type { ShBlogConfig } from "../types/shblog.config.d";
-import { Github } from "simple-icons-astro";
 
 const defaultConfig: ShBlogConfig = {
   title: "My Open Source Blog",
@@ -31,6 +30,12 @@ const defaultConfig: ShBlogConfig = {
     blog: {
       title: "文章列表",
       subTitle: "所有的思緒與技術累積，都在這裡留下足跡。",
+      heroImage: "/assets/layouts/homepage/samhacker_homepage_background.webp",
+    },
+
+    series: {
+      title: "文章系列",
+      subTitle: "循著主題與閱讀順序，探索完整的知識旅程。",
       heroImage: "/assets/layouts/homepage/samhacker_homepage_background.webp",
     },
 
@@ -98,6 +103,7 @@ const defaultConfig: ShBlogConfig = {
     links: [
       { title: "Home", href: "/", icon: Home },
       { title: "Blog", href: "/blog", icon: Newspaper },
+      { title: "Series", href: "/series/", icon: Library },
       { title: "About", href: "/about", icon: Info },
       { title: "Friends", href: "/friends", icon: Handshake },
       { title: "Contact", href: "https://example.com", icon: Phone },
@@ -118,6 +124,22 @@ const defaultConfig: ShBlogConfig = {
 
   // 其他行為設定
   behavior: {
+    mermaid: {
+      enable: true,
+      theme: "dark",
+      securityLevel: "strict",
+      htmlLabels: false,
+    },
+
+    katex: {
+      enable: true,
+      throwOnError: true,
+      strict: "warn",
+      trust: false,
+      output: "htmlAndMathml",
+      macros: {},
+    },
+
     commentConfig: {
       enableComment: "Giscus",
       giscusConfig: {
@@ -150,6 +172,7 @@ const defaultConfig: ShBlogConfig = {
 
     tableOfContents: {
       enable: true,
+      highlight: "all",
       minDepth: 2,
       maxDepth: 4,
     },
@@ -165,7 +188,7 @@ const defaultConfig: ShBlogConfig = {
   footer: {
     description:
       "感謝你的造訪。\n本站致力於提供高品質的內容分享。\n如果喜歡這裡，歡迎關注我的社交媒體。",
-    links: [{ socialMedia: Github, url: "https://github.com/" }],
+    links: [{ socialMedia: "Github", url: "https://github.com/" }],
     copyright: {
       text: "CC BY-NC 4.0", // 版權使用說明文字
       url: "https://creativecommons.org/licenses/by-nc/4.0/", // 版權使用說明連結網址（e.g. 創用CC、MIT、GPL 等等）

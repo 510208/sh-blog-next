@@ -49,7 +49,7 @@ const currentPage = Number(Astro.url.searchParams.get("page")) || 1;
           {featuredPost && (
             <a
               href={`/blog/${featuredPost.id}/`}
-              class="group flex h-57.5 w-[380px] flex-col justify-end overflow-hidden rounded-xl border border-white/20 bg-black/30 p-6 backdrop-blur-sm transition-all hover:bg-black/50"
+              class="group flex min-h-57.5 w-full min-w-0 max-w-95 flex-col justify-end overflow-hidden rounded-xl border border-white/20 bg-black/30 p-6 backdrop-blur-sm transition-all hover:bg-black/50"
               style={{
                 backgroundImage: featuredPost.data.heroImage
                   ? `url(${featuredPost.data.heroImage.src})`
@@ -74,7 +74,7 @@ const currentPage = Number(Astro.url.searchParams.get("page")) || 1;
   <!-- Main content section -->
   <BaseMainContent>
     <!-- Main column: Blog posts grid -->
-    <div class="flex-1" data-pagefind-body transition:name="main-content">
+    <div class="min-w-0 flex-1" data-pagefind-body transition:name="main-content">
       <BlogList currentPage={currentPage} />
     </div>
 

@@ -1,0 +1,141 @@
+---
+import { Menu } from "lucide-react";
+import config from "@shConfig";
+---
+
+<details class="sm:hidden" data-mobile-navigation>
+  <summary
+    class="flex min-h-11 cursor-pointer list-none items-center gap-2 px-3 text-sm text-white [&::-webkit-details-marker]:hidden"
+    aria-controls="mobile-navigation-links"
+  >
+    <Menu size={20} aria-hidden="true" />
+    <span>選單</span>
+  </summary>
+  <div
+    id="mobile-navigation-links"
+    class="absolute top-full right-0 left-0 mt-2 max-h-[calc(100dvh-7rem)] overflow-y-auto overscroll-contain rounded-lg border border-white/10 bg-neutral-950 p-2 shadow-lg"
+    data-lenis-prevent
+  >
+    {
+      config.navBar.links.map((link) => (
+        <a
+          href={link.href}
+          class="flex min-h-11 items-center gap-3 px-3 py-2 text-sm [overflow-wrap:anywhere] text-white hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-green-400"
+        >
+          <link.icon size={18} className="shrink-0" aria-hidden="true" />
+          <span class="min-w-0">{link.title}</span>
+        </a>
+      ))
+    }
+  </div>
+</details>
+
+<script>
+  const transitions = new WeakMap<
+    HTMLDetailsElement,
+    { animation: Animation; opening: boolean }
+  >();
+
+  function setMenuOpen(menu: HTMLDetailsElement, opening: boolean) {
+    const panel = menu.querySelector<HTMLElement>("#mobile-navigation-links");
+    const summary = menu.querySelector("summary");
+    if (!panel || !summary) return;
+
+    const previous = transitions.get(menu);
+    if (previous?.opening === opening || (!previous && menu.open === opening)) {
+      return;
+    }
+
+    // 快速連點時從目前畫面接續動畫，避免取消動畫後突然跳回起點。
+    const current = menu.open ? getComputedStyle(panel) : null;
+    const from = {
+      opacity: current?.opacity ?? "0",
+      transform: current?.transform ?? "translateY(-8px) scale(0.98)",
+    };
+    previous?.animation.cancel();
+    menu.open = true;
+    panel.inert = !opening;
+    summary.setAttribute("aria-expanded", String(opening));
+
+    const finish = () => {
+      menu.open = opening;
+      panel.inert = false;
+      transitions.delete(menu);
+    };
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finish();
+      return;
+    }
+
+    const animation = panel.animate(
+      [
+        from,
+        opening
+          ? { opacity: "1", transform: "translateY(0) scale(1)" }
+          : { opacity: "0", transform: "translateY(-8px) scale(0.98)" },
+      ],
+      {
+        duration: opening ? 200 : 160,
+        easing: opening ? "cubic-bezier(0.16, 1, 0.3, 1)" : "ease-in",
+        fill: "both",
+      },
+    );
+    transitions.set(menu, { animation, opening });
+    animation.onfinish = () => {
+      if (transitions.get(menu)?.animation !== animation) return;
+      // 收合動畫完成後才移除 open，避免原生 details 立即隱藏內容。
+      finish();
+      animation.cancel();
+    };
+  }
+
+  // 使用事件委派，Astro 換頁後仍可關閉選單，且不重複綁定監聽器。
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const summary = target.closest("[data-mobile-navigation] > summary");
+    if (summary) {
+      event.preventDefault();
+      const menu = summary.parentElement as HTMLDetailsElement;
+      const opening = transitions.get(menu)?.opening ?? menu.open;
+      setMenuOpen(menu, !opening);
+      return;
+    }
+
+    const menu = document.querySelector<HTMLDetailsElement>(
+      "[data-mobile-navigation][open]",
+    );
+    if (!menu) return;
+    if (!menu.contains(target) || target.closest("a")) setMenuOpen(menu, false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const menu = document.querySelector<HTMLDetailsElement>(
+      "[data-mobile-navigation][open]",
+    );
+    if (!menu) return;
+    setMenuOpen(menu, false);
+    menu.querySelector("summary")?.focus();
+  });
+
+  document.addEventListener("astro:before-swap", () => {
+    const menu = document.querySelector<HTMLDetailsElement>(
+      "[data-mobile-navigation]",
+    );
+    if (!menu) return;
+    transitions.get(menu)?.animation.cancel();
+    transitions.delete(menu);
+    menu.open = false;
+    menu.querySelector("summary")?.setAttribute("aria-expanded", "false");
+    const panel = menu.querySelector<HTMLElement>("#mobile-navigation-links");
+    if (panel) panel.inert = false;
+  });
+</script>
+
+<style>
+  #mobile-navigation-links {
+    transform-origin: top center;
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-const { backgroundImage = DEFAULT_POST_IMAGE } = Astro.props;
+const { backgroundImage = DEFAULT_POST_IMAGE, compact = false } = Astro.props;
 
 import { DEFAULT_POST_IMAGE } from "@/consts";
 import { Image } from "astro:assets";
@@ -8,7 +8,10 @@ import config from "@shConfig";
 
 <!-- Hero Section -->
 <section
-  class="relative h-screen max-h-175 overflow-hidden px-4 py-10"
+  class:list={[
+    "relative flex flex-col overflow-hidden px-4 pt-28 pb-10",
+    compact ? "min-h-100" : "min-h-[min(100svh,700px)]",
+  ]}
   transition:name="hero"
 >
   <!-- Hero background image -->
@@ -38,8 +41,8 @@ import config from "@shConfig";
   </div>
 
   <!-- Hero content -->
-  <div class="relative z-10 flex h-full items-end justify-center">
-    <div class="w-full md:w-[80vw] md:max-w-7xl md:min-w-3xl">
+  <div class="relative z-10 flex flex-1 items-end justify-center">
+    <div class="w-full max-w-7xl min-w-0 lg:w-[90vw]">
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-3">
         <slot name="left">
           <!-- Left: Main heading -->

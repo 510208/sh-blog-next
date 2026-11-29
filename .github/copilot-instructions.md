@@ -10,7 +10,7 @@ Big-picture architecture
 - `astro.config.mjs` — Site config and integrations (`@astrojs/mdx`, `@astrojs/sitemap`, `@astrojs/react`, `astro-pagefind`, custom remark/rehype plugins).
 - `src/pages/` — Routes and pages. `src/pages/blog/[...slug].astro` uses `getCollection('blog')` and static paths to generate blog pages.
 - `src/layouts/BlogPost.astro` — Blog post layout used by pages and `about.astro` (the about page uses the same layout).
-- `src/content/` — Content Collections: `src/content/blog/*.md` and `.mdx` files. Content frontmatter is validated by `src/content.config.ts` using Zod.
+- `src/content/` — Content Collections: `src/content/blog/<post>/index.md` or `index.mdx`, with images in the same article folder. Content frontmatter is validated by `src/content.config.ts` using Zod.
 - `src/components/` — Reusable UI: `BaseHead.astro`, `Header.astro`, `Footer.astro`, etc. Organized into subfolders like `core/`, `ui/`, `content/`, `markdown/`, `widgets/`, `global/`, `search/`.
 - `src/assets/` + `public/` — Static assets and fonts. Use `src/assets` with `astro:assets` for responsive images; `public/` is served as-is.
 - `shblog.config.ts` — Centralized config for site metadata, author info, navigation, styles, and behavior settings.
@@ -30,8 +30,8 @@ Important conventions & patterns (repo-specific)
 
 - Content collections + schema: `src/content.config.ts` defines the `blog` collection with a `loader` and a Zod schema that enforces the frontmatter fields (title, description, pubDate, updatedDate?, heroImage?, tags?, category?, draft?). If you add a new frontmatter field (e.g., `tags`), update this schema.
   - The schema uses `image()` for `heroImage` and `z.coerce.date()` for `pubDate`/`updatedDate`.
-- Content file location & IDs: Post files live under `src/content/blog/` and are accessed by id via `getCollection('blog')`. Slugs are `post.id` and are generated from file names by `astro:content`.
-- Relative asset references for heroImage: Frontmatter uses relative imports such as `heroImage: '../../assets/blog-placeholder-3.jpg'` (relative to the content file). These are used by `Image` from `astro:assets` in `BlogPost.astro`.
+- Content file location & IDs: Post files live under `src/content/blog/<post>/index.md` or `index.mdx` and are accessed by id via `getCollection('blog')`. Slugs are `post.id`; Astro removes the trailing `/index`, preserving the article folder as its ID.
+- Relative asset references for heroImage: Frontmatter uses relative imports such as `heroImage: './cover.jpg'` (relative to the content file). These are used by `Image` from `astro:assets` in `BlogPost.astro`.
 - Rendering MDX: `src/pages/blog/[...slug].astro` uses `render(post)` to return `{ Content }`, then embeds `<Content />` in the layout.
 - Link patterns: The site links to posts via `/blog/${post.id}/`. Keep trailing-slash patterns consistent.
 - Layout and props: `BlogPost.astro` reads meta with `Astro.props` and `Image` from `astro:assets` handles image sizing. Example props: `title`, `description`, `pubDate`, `updatedDate`, `heroImage`.
@@ -47,7 +47,7 @@ Important conventions & patterns (repo-specific)
 Small examples you can use directly
 
 - Add a new blog post:
-  1. Create `src/content/blog/2025-11-01-your-post.md`.
+  1. Create `src/content/blog/2025-11-01-your-post/index.md` and put its images in the same folder.
   2. Add frontmatter with required fields matching the schema:
 
 ```md
@@ -55,7 +55,7 @@ Small examples you can use directly
 title: "Your Post Title"
 description: "Short desc for listing"
 pubDate: "Nov 01 2025"
-heroImage: "../../assets/blog-placeholder-5.jpg"
+heroImage: "./cover.jpg"
 tags: ["tag1", "tag2"]
 ---
 
@@ -76,7 +76,7 @@ const { Content } = await render(post);
 Patterns to avoid or be careful with
 
 - Do not assume a different frontmatter schema exists; update `src/content.config.ts` if you need additional typed fields.
-- Don't hardcode image URLs. Use `astro:assets` Image or reference `src/assets/` with relative path in frontmatter.
+- Don't hardcode image URLs. Use `astro:assets` Image or reference the article’s own images with relative paths in frontmatter.
 - When adding integrations, modify `astro.config.mjs` and test locally (`pnpm dev`) — the project depends on multiple integrations.
 - Use `pnpm` instead of `npm` if you need to add or upgrade packages to keep the lockfile consistent.
 - Don't modify plugin order in `astro.config.mjs` without understanding dependencies (remark/rehype pipeline).
@@ -96,8 +96,8 @@ Where to look for examples & changes
 
 FAQs for AI agents
 
-- Where do I add a new blog post? `src/content/blog/` (create `.md` or `.mdx`).
-- How do I add a new image asset? Save the image under `src/assets/` and reference via a relative path in frontmatter.
+- Where do I add a new blog post? `src/content/blog/<post>/index.md` or `index.mdx`. Use `type: mdx` for the MDX CMS content type.
+- How do I add a new image asset? Save article images under `src/content/blog/<post>/` and reference via a relative path such as `./cover.jpg`. See `docs/CONTENT.md` for the Front Matter CMS workflow.
 - If a frontmatter field is missing or invalid, the build will fail with a schema error — update the schema in `src/content.config.ts` when adding new fields.
 - How do I update site metadata? Edit `shblog.config.ts` and use constants from `src/consts.ts`.
 - How is search implemented? Via `astro-pagefind` integration with UI in `src/pages/search.astro`.

@@ -5,43 +5,48 @@ import { Button } from "@ui/button.tsx";
 import { Mail, Info } from "lucide-react";
 import { FAVICON_URL } from "../../consts.ts";
 import { SearchDialog } from "../search/SearchDialog";
+import MobileNavigation from "./MobileNavigation.astro";
 
 const links = config.navBar.links;
 ---
 
 <header
-  class="fixed top-4.5 left-1/2 z-50 w-full max-w-[1278px] -translate-x-1/2 overflow-hidden rounded-2xl backdrop-blur-[6px]"
+  class="fixed top-4.5 left-1/2 z-50 w-[calc(100%-2rem)] max-w-7xl -translate-x-1/2 rounded-2xl backdrop-blur-[6px]"
   transition:name="header"
 >
   <nav
-    class="flex h-14 translate-z-0 items-center justify-between rounded-2xl border border-white/10 bg-neutral-900/50 px-4 lg:px-2.5"
+    class="flex min-h-14 translate-z-0 items-center justify-between gap-2 rounded-2xl border border-white/10 bg-neutral-900/50 px-2 py-1.5 sm:gap-4"
   >
     <!-- Logo and Site Title -->
-    <div class="flex items-center gap-2">
-      <div class="h-9 w-9 overflow-hidden rounded-lg">
+    <a
+      href="/"
+      aria-label={SITE_TITLE}
+      class="flex min-w-0 shrink-0 items-center gap-2"
+    >
+      <div class="h-9 w-9 shrink-0 overflow-hidden rounded-lg">
         <img
           src={FAVICON_URL}
           alt={SITE_TITLE}
           class="h-full w-full object-cover"
         />
       </div>
-      <a class="hidden lg:block" href="/">
-        <h1 class="font-funny text-2xl leading-none text-white capitalize">
-          {SITE_TITLE}
-        </h1>
-      </a>
-    </div>
+      <span
+        class="font-funny hidden max-w-48 truncate text-2xl leading-none text-white capitalize xl:block"
+      >
+        {SITE_TITLE}
+      </span>
+    </a>
 
     <!-- Navigation Links -->
-    <div class="flex items-center gap-2 lg:gap-4">
+    <div class="flex min-w-0 flex-1 items-center justify-end gap-2 lg:gap-4">
       <!-- Main Nav -->
-      <div class="hidden items-center gap-1 pr-4 lg:flex">
+      <div class="hidden min-w-0 items-center gap-1 overflow-x-auto xl:flex">
         {
           links.map((link, index) => (
-            <div class="flex items-center">
+            <div class="flex shrink-0 items-center">
               <a
                 href={link.href}
-                class="flex h-6 items-center px-2 text-sm font-medium text-white uppercase transition-colors hover:text-white/80 lg:px-4"
+                class="flex min-h-10 items-center px-3 text-sm font-medium whitespace-nowrap text-white uppercase transition-colors hover:text-white/80"
               >
                 {link.title}
               </a>
@@ -53,13 +58,20 @@ const links = config.navBar.links;
         }
       </div>
 
-      <div class="flex items-center gap-1 lg:hidden">
+      <MobileNavigation />
+
+      <div
+        class="hidden min-w-0 items-center overflow-x-auto overscroll-x-contain sm:flex xl:hidden"
+        aria-label="主要導覽"
+      >
         {
           links.map((link, index) => (
-            <div class="flex items-center">
+            <div class="flex shrink-0 items-center">
               <a
                 href={link.href}
-                class="flex h-6 items-center px-2 text-sm font-medium text-white uppercase transition-colors hover:text-white/80"
+                aria-label={link.title}
+                title={link.title}
+                class="flex size-10 shrink-0 items-center justify-center text-sm font-medium text-white uppercase transition-colors hover:text-white/80"
               >
                 <link.icon size={16} />
               </a>
@@ -72,8 +84,9 @@ const links = config.navBar.links;
       </div>
 
       <!-- Action Buttons -->
-      <div class="hidden items-center gap-2 md:flex">
+      <div class="flex shrink-0 items-center gap-2">
         <a
+          class="hidden xl:block"
           href="mailto:xux510208@gmail.com"
           target="_blank"
           rel="noopener noreferrer"
@@ -89,7 +102,12 @@ const links = config.navBar.links;
           </Button>
         </a>
 
-        <a href="/about" target="_blank" rel="noopener noreferrer">
+        <a
+          class="hidden xl:block"
+          href="/about"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Button
             client:load
             variant="ghost"

@@ -1,0 +1,88 @@
+---
+import type { ResolvedSeries } from "@/utils/series";
+import { seriesUrl } from "@/utils/series";
+import SeriesArticleLink from "./SeriesArticleLink.astro";
+import i18n from "@i18n/translation";
+import Key from "@i18n/i18nKey";
+
+interface Props {
+  series: ResolvedSeries[];
+  postId: string;
+}
+const { series, postId } = Astro.props;
+const memberships = series.filter((item) =>
+  item.posts.some((post) => post.id === postId),
+);
+---
+
+{
+  memberships.length > 0 && (
+    <nav
+      class="my-10 rounded-2xl p-6"
+      aria-label={i18n(Key.series_articles)}
+      data-series-navigation
+      data-pagefind-ignore
+    >
+      {memberships.length > 1 && (
+        <div class="mb-5 hidden flex-col gap-2" data-series-selector>
+          <label for="article-series-select" class="text-sm text-neutral-400">
+            {i18n(Key.series_choose)}
+          </label>
+          <select
+            id="article-series-select"
+            class="min-h-11 w-full max-w-full min-w-0 rounded-md border border-white/20 bg-neutral-900 px-3 text-base text-white focus-visible:outline-2 focus-visible:outline-green-400"
+          >
+            {memberships.map((item) => (
+              <option value={item.slug}>{item.title}</option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {memberships.map((item) => {
+        const index = item.posts.findIndex((post) => post.id === postId);
+        const previous = item.posts[index - 1];
+        const next = item.posts[index + 1];
+        return (
+          <section data-series-panel={item.slug} class="mb-6 last:mb-0">
+            <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+              <a
+                href={seriesUrl(item.slug)}
+                class="text-2xl font-semibold [overflow-wrap:anywhere] text-green-100 underline-offset-4 hover:underline"
+                aria-label={`${i18n(Key.series_view)}: ${item.title}`}
+              >
+                {item.title}
+              </a>
+              <p class="text-sm text-neutral-400">
+                {i18n(Key.series_position, {
+                  current: index + 1,
+                  total: item.posts.length,
+                })}
+              </p>
+            </div>
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {previous && (
+                <SeriesArticleLink
+                  post={previous}
+                  seriesSlug={item.slug}
+                  direction="previous"
+                />
+              )}
+              {next && (
+                <SeriesArticleLink
+                  post={next}
+                  seriesSlug={item.slug}
+                  direction="next"
+                />
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </nav>
+  )
+}
+
+<script>
+  import "@/scripts/series-navigation";
+</script>

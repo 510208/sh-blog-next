@@ -1,4 +1,4 @@
-import { defineConfig } from "@/utils/define-config";
+import { defineConfig } from "./src/utils/define-config";
 
 //
 //    ______ _____  __             __   _  __        _____
@@ -37,6 +37,12 @@ import { defineConfig } from "@/utils/define-config";
 //   // 頁面設定
 //   //   這些設定會影響網站各個頁面的標題、副標題和頂部背景圖片
 //   pages: {
+//     // 系列資料與文章順序請在 src/data/series.ts 設定
+//     series: {
+//       title: "文章系列",
+//       subTitle: "循著主題與閱讀順序，探索完整的知識旅程。",
+//       heroImage: "/assets/layouts/homepage/samhacker_homepage_background.webp",
+//     },
 //     // 首頁設定
 //     //   首頁通常是網站的入口頁面，這裡可以設定首頁的標題和頂部背景圖片
 //     home: {
@@ -349,6 +355,8 @@ import { defineConfig } from "@/utils/define-config";
 //     // 文章目錄設定
 //     tableOfContents: {
 //       enable: true, // 是否在文章頁面顯示目錄
+//       highlight: "all", // first：第一個可見標題；all：所有可見標題；none：不高亮。預設為 all
+//       // first 與 all 在視窗沒有標題時，會保留上一個章節的高亮
 //       minDepth: 2, // 顯示目錄的最小標題深度，例如 2 表示從 h2 開始顯示
 //       maxDepth: 4, // 顯示目錄的最大標題深度，例如 4 表示到 h4 結束顯示，-1 表示顯示到最後一層標題
 //     },
@@ -426,6 +434,21 @@ import { defineConfig } from "@/utils/define-config";
 
 const config = defineConfig({
   behavior: {
+    // 修改渲染設定後請重新建置；enable 關閉時保留原始語法。
+    mermaid: {
+      enable: true,
+      theme: "dark", // default、dark、forest、neutral、base
+      securityLevel: "strict",
+      htmlLabels: false,
+    },
+    katex: {
+      enable: true,
+      throwOnError: true, // 公式語法錯誤時中止建置
+      strict: "warn",
+      trust: false,
+      output: "htmlAndMathml",
+      macros: {}, // 自訂 LaTeX 指令，例如 { "\\RR": "\\mathbb{R}" }
+    },
     commentConfig: {
       enableComment: "Giscus",
       giscusConfig: {

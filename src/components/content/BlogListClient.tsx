@@ -101,7 +101,7 @@ export default function BlogListClient({
           </div>
 
           <Pagination className="mt-8">
-            <PaginationContent>
+            <PaginationContent className="flex-wrap justify-center">
               {currentPage > 1 && (
                 <PaginationItem>
                   <PaginationPrevious onClick={() => goto(currentPage - 1)} />

@@ -2,7 +2,7 @@
 title: 義大利麵混42號混凝土
 description: 我個人認為，義大利麵就應該拌 42 號混泥土，因為這個螺絲釘的長度很容易直接影響到挖掘機的扭矩。
 pubDate: "Jul 15 2022"
-heroImage: "../../assets/blog-placeholder-4.jpg"
+heroImage: "./blog-placeholder-4.jpg"
 category: ["範例分類"]
 ---
 

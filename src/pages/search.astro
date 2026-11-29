@@ -54,13 +54,13 @@ const isProd = import.meta.env.PROD;
 
   <BaseMainContent>
     <div class="max-w-full min-w-0 flex-1" id="sh-search">
-      <pagefind-input placeholder="今天要搜些什麼？" autofocus></pagefind-input>
+      <pagefind-input placeholder="今天要搜些什麼？"></pagefind-input>
 
       <div class="mt-4" id="sh-search-results">
         <pagefind-results show-images></pagefind-results>
       </div>
 
-      <div class="mt-4 flex items-center justify-between">
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
         <pagefind-summary></pagefind-summary>
         <pagefind-keyboard-hints></pagefind-keyboard-hints>
       </div>
@@ -72,16 +72,6 @@ const isProd = import.meta.env.PROD;
     </aside>
   </BaseMainContent>
 </BaseLayout>
-
-<script is:inline>
-  // 載入時自動聚焦搜尋框
-  window.addEventListener("DOMContentLoaded", () => {
-    const input = document.querySelector("input.pf-input");
-    if (input && input.tagName === "INPUT") {
-      input.focus();
-    }
-  });
-</script>
 
 <script>
   import { getInstanceManager } from "@pagefind/component-ui";

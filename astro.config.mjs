@@ -4,6 +4,7 @@ import mdx from "@astrojs/mdx";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
+import blogConfig from "./shblog.config.ts";
 
 import { satteri } from "@astrojs/markdown-satteri";
 
@@ -12,15 +13,14 @@ import { satteriHastSpoiler } from "./src/plugins/satteri-mdast-spoiler.mjs";
 import { satteriMdastAdmonition } from "./src/plugins/satteri-mdast-admonition.mjs";
 import { satteriMdastReadingTime } from "./src/plugins/satteri-mdast-reading-time.mjs";
 import { satteriMdastPangu } from "./src/plugins/satteri-mdast-pangu.mjs";
+import { satteriMdastKatex } from "./src/plugins/satteri-mdast-katex.mjs";
+import { satteriHastMermaid } from "./src/plugins/satteri-hast-mermaid.mjs";
 
 import shikiCodeMetadata from "./src/plugins/shiki-code-metadata.mjs";
 
 import react from "@astrojs/react";
-
 import expressiveCode from "astro-expressive-code";
-
 import pagefind from "astro-pagefind";
-
 import metaTags from "astro-meta-tags";
 
 import path from "path";
@@ -63,6 +63,7 @@ export default defineConfig({
   },
 
   markdown: {
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid", "math"] },
     shikiConfig: {
       // 添加 Shiki transformer 來處理代碼區塊的 metadata
       transformers: [shikiCodeMetadata()],
@@ -70,11 +71,16 @@ export default defineConfig({
     processor: satteri({
       features: { directive: true, math: true },
       mdastPlugins: [
+        satteriMdastKatex(blogConfig.behavior.katex),
         satteriMdastAdmonition,
         satteriMdastReadingTime,
         satteriMdastPangu, // You can disable Pangu.js plugin there by removing it from this array or commenting it out if you needed
       ],
-      hastPlugins: [satteriHastCitation, satteriHastSpoiler],
+      hastPlugins: [
+        ...(blogConfig.behavior.mermaid.enable ? [satteriHastMermaid] : []),
+        satteriHastCitation,
+        satteriHastSpoiler,
+      ],
     }),
   },
 });

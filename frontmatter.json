@@ -1,61 +1,139 @@
 {
   "$schema": "https://frontmatter.codes/frontmatter.schema.json",
+  "frontMatter.framework.id": "astro",
+  "frontMatter.logging": "verbose",
+  "frontMatter.framework.startCommand": "pnpm dev",
+  "frontMatter.preview.host": "http://localhost:4321",
+  "frontMatter.preview.trailingSlash": true,
+  "frontMatter.content.supportedFileTypes": ["md", "mdx"],
+  "frontMatter.content.pageFolders": [
+    {
+      "title": "文章",
+      "path": "[[workspace]]/src/content/blog",
+      "previewPath": "/blog",
+      "contentTypes": ["default", "mdx"]
+    }
+  ],
+  "frontMatter.content.publicFolder": "public",
+  "frontMatter.media.pasteBehavior": "auto",
   "frontMatter.taxonomy.contentTypes": [
     {
       "name": "default",
-      "pageBundle": false,
-      "previewPath": "blog",
+      "fileType": "md",
+      "pageBundle": true,
+      "defaultFileName": "index",
+      "clearEmpty": true,
       "fields": [
         {
-          "title": "Title",
+          "title": "標題",
           "name": "title",
-          "type": "string"
+          "type": "string",
+          "single": true,
+          "required": true
         },
         {
-          "title": "Description",
+          "title": "文章摘要",
           "name": "description",
-          "type": "string"
+          "type": "string",
+          "required": true
         },
         {
-          "title": "Publishing date",
+          "title": "發布日期",
           "name": "pubDate",
           "type": "datetime",
           "default": "{{now}}",
-          "isPublishDate": true
+          "isPublishDate": true,
+          "required": true
         },
         {
-          "title": "Is in draft",
+          "title": "更新日期",
+          "name": "updatedDate",
+          "type": "datetime",
+          "isModifiedDate": true
+        },
+        {
+          "title": "草稿",
           "name": "draft",
-          "type": "draft"
+          "type": "draft",
+          "default": true
         },
         {
-          "title": "Tags",
+          "title": "標籤",
           "name": "tags",
           "type": "tags"
         },
         {
-          "title": "category",
+          "title": "分類",
           "name": "category",
           "type": "categories"
         },
         {
-          "title": "heroImage",
+          "title": "封面圖片",
           "name": "heroImage",
-          "type": "image"
+          "type": "image",
+          "isPreviewImage": true,
+          "description": "請將圖片上傳至目前文章的資料夾，使用相對路徑。"
+        }
+      ]
+    },
+    {
+      "name": "mdx",
+      "fileType": "mdx",
+      "pageBundle": true,
+      "defaultFileName": "index",
+      "clearEmpty": true,
+      "fields": [
+        {
+          "title": "標題",
+          "name": "title",
+          "type": "string",
+          "single": true,
+          "required": true
+        },
+        {
+          "title": "文章摘要",
+          "name": "description",
+          "type": "string",
+          "required": true
+        },
+        {
+          "title": "發布日期",
+          "name": "pubDate",
+          "type": "datetime",
+          "default": "{{now}}",
+          "isPublishDate": true,
+          "required": true
+        },
+        {
+          "title": "更新日期",
+          "name": "updatedDate",
+          "type": "datetime",
+          "isModifiedDate": true
+        },
+        {
+          "title": "草稿",
+          "name": "draft",
+          "type": "draft",
+          "default": true
+        },
+        {
+          "title": "標籤",
+          "name": "tags",
+          "type": "tags"
+        },
+        {
+          "title": "分類",
+          "name": "category",
+          "type": "categories"
+        },
+        {
+          "title": "封面圖片",
+          "name": "heroImage",
+          "type": "image",
+          "isPreviewImage": true,
+          "description": "請將圖片上傳至目前文章的資料夾，使用相對路徑。"
         }
       ]
     }
-  ],
-  "frontMatter.framework.id": "astro",
-  "frontMatter.preview.host": "http://localhost:4321",
-  "frontMatter.content.pageFolders": [
-    {
-      "title": "blog",
-      "path": "[[workspace]]/src/content/blog"
-    }
-  ],
-  "frontMatter.content.publicFolder": {
-    "path": "src/assets",
-    "relative": true
-  }
+  ]
 }
