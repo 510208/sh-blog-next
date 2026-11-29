@@ -1,4 +1,4 @@
-import { Newspaper, Handshake, Home, Info, Phone } from "lucide-react";
+import { Newspaper, Library, Handshake, Home, Info, Phone } from "lucide-react";
 import type { ShBlogConfig } from "../types/shblog.config.d";
 
 const defaultConfig: ShBlogConfig = {
@@ -30,6 +30,12 @@ const defaultConfig: ShBlogConfig = {
     blog: {
       title: "文章列表",
       subTitle: "所有的思緒與技術累積，都在這裡留下足跡。",
+      heroImage: "/assets/layouts/homepage/samhacker_homepage_background.webp",
+    },
+
+    series: {
+      title: "文章系列",
+      subTitle: "循著主題與閱讀順序，探索完整的知識旅程。",
       heroImage: "/assets/layouts/homepage/samhacker_homepage_background.webp",
     },
 
@@ -97,6 +103,7 @@ const defaultConfig: ShBlogConfig = {
     links: [
       { title: "Home", href: "/", icon: Home },
       { title: "Blog", href: "/blog", icon: Newspaper },
+      { title: "Series", href: "/series/", icon: Library },
       { title: "About", href: "/about", icon: Info },
       { title: "Friends", href: "/friends", icon: Handshake },
       { title: "Contact", href: "https://example.com", icon: Phone },
