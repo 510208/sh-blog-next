@@ -26,6 +26,7 @@ export const en: Translation = {
   [Key.post_author]: "Author",
   [Key.post_tags]: "Tags",
   [Key.post_toc_title]: "Table of Contents",
+  [Key.post_toc_toggle]: "Toggle subsections of {title}",
   [Key.post_estimated_reading_time]: "Reading time",
   [Key.post_estimated_reading_time_unit]: "min",
 

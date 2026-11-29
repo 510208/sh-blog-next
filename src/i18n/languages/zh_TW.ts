@@ -25,6 +25,7 @@ export const zh_TW: Translation = {
   [Key.post_author]: "作者",
   [Key.post_tags]: "標籤",
   [Key.post_toc_title]: "目錄",
+  [Key.post_toc_toggle]: "展開或收合「{title}」的子章節",
   [Key.post_estimated_reading_time]: "閱讀時間",
   [Key.post_estimated_reading_time_unit]: "分鐘",
 

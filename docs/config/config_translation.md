@@ -242,6 +242,7 @@ The `tableOfContents` configuration defines the settings for the table of conten
 - **`enable`**: Whether to display the table of contents on article pages. Setting this to `true` will enable the TOC, while setting it to `false` will disable it.
 - **`minDepth`**: The minimum heading depth to include in the table of contents. For example, setting this to `2` means that only the page have two or more levels of headings (e.g., h2, h3, etc.) will have a TOC generated. If a post only contains h1 headings, the TOC will not be displayed.
 - **`maxDepth`**: The maximum heading depth to include in the table of contents. For example, setting this to `4` means that headings up to h4 will be included in the TOC, while headings deeper than h4 (e.g., h5, h6) will be excluded. Setting this to `-1` will include all heading levels in the TOC.
+- **`expandDepth`**: The heading level initially visible in the TOC, defaulting to `3` (h3). Deeper subsections start collapsed; `-1` expands all included levels. Root headings always remain visible, including posts that skip heading levels. Use the arrow beside a heading to toggle its subsections. Collapsed branches expand while their content is in the viewport and return to their default state after leaving it, even when highlighting is disabled. Manual toggles apply until the branch next enters or leaves the viewport. This setting does not change which headings are included by `minDepth` and `maxDepth`.
 
 ### Pangu.js Chinese Auto-spacing configuration (`behavior.panguJs`)
 

@@ -1,0 +1,146 @@
+---
+import { ChevronDown } from "lucide-react";
+import type { TocItem } from "@/utils/toc-tree";
+import I18nKey from "@i18n/i18nKey";
+import i18n from "@i18n/translation";
+
+interface Props {
+  items: TocItem[];
+  minDepth: number;
+  expandDepth: number;
+  panelId: string;
+}
+
+const { items, minDepth, expandDepth, panelId } = Astro.props;
+const entries = items.map((item) => ({
+  item,
+  text: item.text.replace("#", "").trim(),
+  expanded:
+    expandDepth === -1 ||
+    item.children.some(({ depth }) => depth <= expandDepth),
+  childrenId: `${panelId}-${encodeURIComponent(item.slug)}-children`,
+}));
+---
+
+<ol class="m-0 list-none p-0">
+  {
+    entries.map(({ item, text, expanded, childrenId }) => (
+      <li data-toc-item>
+        <div class="sh-toc-row flex items-center">
+          <a
+            class:list={[
+              "sh-toc-link min-w-0 flex-1 rounded-lg py-2 pe-2 leading-normal [overflow-wrap:anywhere] transition-colors duration-150 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-400 data-[active=true]:bg-green-500/12 data-[active=true]:font-semibold data-[active=true]:text-green-400 motion-reduce:transition-none",
+              ["ps-4", "ps-7", "ps-10", "ps-13", "ps-16", "ps-19"][
+                Math.min(5, item.depth - minDepth)
+              ],
+            ]}
+            href={`#${encodeURIComponent(item.slug)}`}
+            data-heading-slug={item.slug}
+          >
+            {text}
+          </a>
+          {item.children.length > 0 && (
+            <button
+              type="button"
+              class="sh-toc-toggle me-1 flex size-9 shrink-0 cursor-pointer items-center justify-center text-slate-400 hover:bg-white/5 hover:text-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-green-400"
+              aria-label={i18n(I18nKey.post_toc_toggle, { title: text })}
+              aria-controls={childrenId}
+              aria-expanded={expanded}
+              data-toc-toggle
+            >
+              <ChevronDown size={16} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+        {item.children.length > 0 && (
+          <div
+            id={childrenId}
+            class="sh-toc-children"
+            data-toc-children
+            data-open={String(expanded)}
+            data-default-open={String(expanded)}
+            aria-hidden={!expanded}
+            inert={!expanded}
+          >
+            <div class="sh-toc-children-inner">
+              <Astro.self
+                items={item.children}
+                minDepth={minDepth}
+                expandDepth={expandDepth}
+                panelId={panelId}
+              />
+            </div>
+          </div>
+        )}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .sh-toc-row {
+    padding-block: 0.25rem;
+  }
+
+  .sh-toc-link {
+    position: relative;
+  }
+
+  .sh-toc-link::before {
+    content: "";
+    position: absolute;
+    left: 0.4rem;
+    top: 50%;
+    width: 2px;
+    height: 20px;
+    border-radius: 9999px;
+    background-color: var(--color-green-500, #22c55e);
+    opacity: 0;
+    transform: translateY(-50%);
+    transition: opacity 150ms ease;
+  }
+
+  .sh-toc-link[data-active="true"]::before {
+    opacity: 1;
+  }
+
+  .sh-toc-children {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      grid-template-rows 220ms ease,
+      opacity 220ms ease,
+      visibility 0s 220ms;
+  }
+
+  .sh-toc-children[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .sh-toc-children-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .sh-toc-toggle :global(svg) {
+    transform: rotate(-90deg);
+    transition: transform 220ms ease;
+  }
+
+  .sh-toc-toggle[aria-expanded="true"] :global(svg) {
+    transform: rotate(0deg);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sh-toc-children,
+    .sh-toc-link::before,
+    .sh-toc-toggle :global(svg) {
+      transition: none;
+    }
+  }
+</style>

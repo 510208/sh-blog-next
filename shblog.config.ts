@@ -359,6 +359,7 @@ import { defineConfig } from "./src/utils/define-config";
 //       // first 與 all 在視窗沒有標題時，會保留上一個章節的高亮
 //       minDepth: 2, // 顯示目錄的最小標題深度，例如 2 表示從 h2 開始顯示
 //       maxDepth: 4, // 顯示目錄的最大標題深度，例如 4 表示到 h4 結束顯示，-1 表示顯示到最後一層標題
+//       expandDepth: 3, // 預設展開到 h3，更深的章節收合；-1 表示全部展開
 //     },
 
 //     // Pangu.js 中文自動空格設定
@@ -435,6 +436,9 @@ import { defineConfig } from "./src/utils/define-config";
 
 const config = defineConfig({
   behavior: {
+    tableOfContents: {
+      expandDepth: 2, // 預設顯示到 h3；閱讀到更深章節時暫時展開，離開後恢復
+    },
     // 修改渲染設定後請重新建置；enable 關閉時保留原始語法。
     mermaid: {
       enable: true,

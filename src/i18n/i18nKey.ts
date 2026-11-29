@@ -21,6 +21,7 @@ enum I18nKey {
   post_author = "Author",
   post_tags = "Tags",
   post_toc_title = "Table of Contents",
+  post_toc_toggle = "Toggle subsections of {title}",
   post_estimated_reading_time = "Reading time",
   post_estimated_reading_time_unit = "min",
 

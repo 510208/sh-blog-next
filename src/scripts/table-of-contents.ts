@@ -29,6 +29,65 @@ function initializeToc(root: HTMLElement) {
     );
   let active = new Set<HTMLAnchorElement>();
   let current: HTMLAnchorElement | undefined;
+  const article = document.getElementById("post-content");
+  const articleHeadings = Array.from(
+    article?.querySelectorAll<HTMLElement>("h1, h2, h3, h4, h5, h6") ?? [],
+  );
+  const branches = Array.from(
+    root.querySelectorAll<HTMLButtonElement>("[data-toc-toggle]"),
+  ).flatMap((button) => {
+    const item = button.closest<HTMLElement>("[data-toc-item]");
+    const children = item?.querySelector<HTMLElement>(
+      ":scope > [data-toc-children]",
+    );
+    const link = item?.querySelector<HTMLAnchorElement>("[data-heading-slug]");
+    const heading =
+      link && document.getElementById(link.dataset.headingSlug ?? "");
+    if (!children || !heading) return [];
+
+    const index = articleHeadings.indexOf(heading);
+    const depth = Number(heading.tagName.slice(1));
+    // 以整段章節判斷閱讀位置，長段落與被 maxDepth 排除的標題也能維持展開。
+    const end =
+      index < 0
+        ? undefined
+        : articleHeadings
+            .slice(index + 1)
+            .find((next) => Number(next.tagName.slice(1)) <= depth);
+    return [
+      {
+        button,
+        children,
+        heading,
+        end,
+        defaultOpen: children.dataset.defaultOpen === "true",
+        inView: false,
+        manualOpen: undefined as boolean | undefined,
+      },
+    ];
+  });
+
+  function setBranchOpen(branch: (typeof branches)[number], open: boolean) {
+    if (branch.children.dataset.open === String(open)) return;
+    if (!open && branch.children.contains(document.activeElement)) {
+      branch.button.focus({ preventScroll: true });
+    }
+    branch.children.dataset.open = String(open);
+    branch.children.inert = !open;
+    branch.children.setAttribute("aria-hidden", String(!open));
+    branch.button.setAttribute("aria-expanded", String(open));
+  }
+
+  for (const branch of branches) {
+    branch.button.addEventListener(
+      "click",
+      () => {
+        branch.manualOpen = branch.children.dataset.open !== "true";
+        setBranchOpen(branch, branch.manualOpen);
+      },
+      { signal },
+    );
+  }
 
   const update = () => {
     frame = 0;
@@ -40,12 +99,27 @@ function initializeToc(root: HTMLElement) {
       ...item,
       rect: item.heading.getBoundingClientRect(),
     }));
+    const articleBottom = article?.getBoundingClientRect().bottom ?? 0;
+    for (const branch of branches) {
+      const start = branch.heading.getBoundingClientRect();
+      const end = branch.end?.getBoundingClientRect().top ?? articleBottom;
+      const inView = start.height > 0 && start.top < innerHeight && end > top;
+      // 手動切換在同一閱讀區間內保留；進入或離開章節後再交還自動控制。
+      if (inView !== branch.inView) branch.manualOpen = undefined;
+      branch.inView = inView;
+      setBranchOpen(
+        branch,
+        branch.manualOpen ?? (branch.defaultOpen || inView),
+      );
+    }
     // 標題只要有部分出現在導覽列下方就高亮；長段落沒有可見標題時延續上一章節。
     const visible = positions.filter(
-      ({ rect }) => rect.height > 0 && rect.bottom > top && rect.top < innerHeight,
+      ({ rect }) =>
+        rect.height > 0 && rect.bottom > top && rect.top < innerHeight,
     );
     const previous = positions.filter(({ rect }) => rect.top < top).at(-1);
-    const candidates = visible.length > 0 ? visible : previous ? [previous] : [];
+    const candidates =
+      visible.length > 0 ? visible : previous ? [previous] : [];
     let highlighted = candidates;
     if (highlightMode === "first") {
       highlighted = candidates.slice(0, 1);
@@ -84,6 +158,8 @@ function initializeToc(root: HTMLElement) {
   document.fonts.ready.then(() => {
     if (root.isConnected && !signal.aborted) schedule();
   });
+  const resizeObserver = new ResizeObserver(schedule);
+  if (article) resizeObserver.observe(article);
   schedule();
 
   summary.addEventListener(
@@ -175,6 +251,7 @@ function initializeToc(root: HTMLElement) {
 
   return () => {
     controller.abort();
+    resizeObserver.disconnect();
     cancelAnimationFrame(frame);
     animation?.cancel();
   };
