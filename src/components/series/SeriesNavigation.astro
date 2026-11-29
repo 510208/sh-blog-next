@@ -18,7 +18,7 @@ const memberships = series.filter((item) =>
 {
   memberships.length > 0 && (
     <nav
-      class="my-10 border-y border-white/15 py-6"
+      class="my-10 rounded-2xl p-6"
       aria-label={i18n(Key.series_articles)}
       data-series-navigation
       data-pagefind-ignore
@@ -48,7 +48,7 @@ const memberships = series.filter((item) =>
             <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
               <a
                 href={seriesUrl(item.slug)}
-                class="text-xl font-semibold [overflow-wrap:anywhere] text-green-400 underline-offset-4 hover:underline"
+                class="text-2xl font-semibold [overflow-wrap:anywhere] text-green-100 underline-offset-4 hover:underline"
                 aria-label={`${i18n(Key.series_view)}: ${item.title}`}
               >
                 {item.title}
