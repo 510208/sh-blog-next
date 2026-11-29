@@ -5,11 +5,16 @@ import ToTop from "./ToTop.astro";
 const { showCommentButton = false } = Astro.props;
 ---
 
+<!-- 桌面版沿用主內容與側欄寬度，讓按鈕左緣對齊右側邊欄左緣。 -->
 <div
-  class="pointer-events-none fixed right-2 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col items-center gap-2 [&>*]:pointer-events-auto"
+  class="pointer-events-none fixed right-2 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex flex-col lg:right-auto lg:left-1/2 lg:w-[90vw] lg:max-w-7xl lg:-translate-x-1/2 lg:items-end"
 >
-  <ToTop />
+  <div
+    class="flex flex-col items-center gap-2 lg:w-[300px] lg:items-start xl:w-[380px] [&>*]:pointer-events-auto"
+  >
+    <ToTop />
 
-  <!-- 僅在頁面實際有留言區時提供跳轉，避免文章列表出現無效按鈕。 -->
-  {showCommentButton && <ToComment />}
+    <!-- 僅在頁面實際有留言區時提供跳轉，避免文章列表出現無效按鈕。 -->
+    {showCommentButton && <ToComment />}
+  </div>
 </div>
