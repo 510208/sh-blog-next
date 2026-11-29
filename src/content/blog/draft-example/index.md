@@ -2,7 +2,7 @@
 title: 建立一篇草稿文章
 description: 有時候你可能想先撰寫一篇草稿文章，這樣你就可以在開發環境中預覽它，而不會意外發布到生產環境。以下是如何在 SHBlog Next 中建立一篇草稿文章的指南。
 pubDate: 2025-12-28T03:56:51.357Z
-heroImage: ../../assets/blog-placeholder-3.jpg
+heroImage: ./blog-placeholder-3.jpg
 tags:
   - 測試
   - draft
@@ -14,7 +14,7 @@ draft: true
 
 在生產環境（`nr build` + `nr preview`）中，這篇文章不會被編譯和顯示。
 
-![Image Example](../../assets/blog-placeholder-3.jpg)
+![Image Example](./blog-placeholder-3.jpg)
 
 ## 如何使用
 

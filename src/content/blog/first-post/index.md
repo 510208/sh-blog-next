@@ -2,7 +2,7 @@
 title: 開始撰寫文章
 description: SHBlog Next 是一個基於 Astro 的部落格主題，讓你可以輕鬆地撰寫和發布文章。以下是一些關於如何開始撰寫文章的指南。
 pubDate: 2022-07-08T04:00:00.000Z
-heroImage: ../../assets/blog-placeholder-3.jpg
+heroImage: ./blog-placeholder-3.jpg
 category: ["範例分類"]
 draft: false
 tags:
