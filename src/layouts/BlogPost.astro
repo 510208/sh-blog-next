@@ -26,7 +26,11 @@ import Tags from "@components/Tags.astro";
 import i18n from "@i18n/translation";
 import I18nKey from "@i18n/i18nKey";
 
+import SeriesNavigation from "@/components/series/SeriesNavigation.astro";
+import { getSeries } from "@/utils/series";
+
 interface Props {
+  postId?: string;
   title: string;
   description: string;
   pubDate: Date;
@@ -42,6 +46,7 @@ interface Props {
 
 const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
   Astro.props;
+const series = Astro.props.postId ? await getSeries() : [];
 ---
 
 <BaseLayout
@@ -161,6 +166,9 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
         <slot />
       </div>
 
+      {Astro.props.postId && (
+        <SeriesNavigation series={series} postId={Astro.props.postId} />
+      )}
       <Comment />
       {headings?.length > 0 && config.behavior.tableOfContents.enable && (
         <Toc {headings} mobile />

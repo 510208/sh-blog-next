@@ -152,6 +152,7 @@ interface PageConfig {
     greetings: TimeGreeting[];
   };
   blog: PagesConfigItem;
+  series: PagesConfigItem;
   other: {
     [key: string]: PagesConfigItem;
   };

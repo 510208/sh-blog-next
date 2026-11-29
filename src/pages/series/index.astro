@@ -1,0 +1,59 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BaseMainContent from "@/layouts/BaseMainContent.astro";
+import Hero from "@/components/content/Home/Hero.astro";
+import { HeroTitle, HeroSubtitle } from "@/components/content/Home/HeroItems";
+import Sidebar from "@/components/Sidebar.astro";
+import SeriesCard from "@/components/series/SeriesCard.astro";
+import { getSeries, seriesUrl } from "@/utils/series";
+import config from "@shConfig";
+import i18n from "@i18n/translation";
+import Key from "@i18n/i18nKey";
+
+const series = await getSeries();
+const page = config.pages.series;
+---
+
+<BaseLayout
+  title={`${page.title} ${config.style.titleSeparator} ${config.title}`}
+  description={page.subTitle}
+  coverImage={page.heroImage}
+>
+  <Hero backgroundImage={page.heroImage} compact>
+    <div slot="left" class="lg:col-span-2">
+      <HeroTitle>{page.title}</HeroTitle>
+      <HeroSubtitle>{page.subTitle}</HeroSubtitle>
+    </div>
+  </Hero>
+  <BaseMainContent>
+    <div class="min-w-0 flex-1">
+      {
+        series.length > 0 ? (
+          <ul class="m-0 grid list-none grid-cols-1 items-start gap-3 p-0 md:grid-cols-2">
+            {series.map((item) => (
+              <li class="min-w-0">
+                <SeriesCard
+                  title={item.title}
+                  description={item.description}
+                  image={item.heroImage}
+                  href={seriesUrl(item.slug)}
+                  tags={item.tags}
+                />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div class="border-y border-white/10 py-12 text-center">
+            <h2 class="mb-3 text-2xl font-semibold text-white">
+              {i18n(Key.series_empty_title)}
+            </h2>
+            <p class="text-neutral-400">{i18n(Key.series_empty_description)}</p>
+          </div>
+        )
+      }
+    </div>
+    <aside class="hidden shrink-0 lg:block lg:w-[300px] xl:w-[380px]">
+      <Sidebar />
+    </aside>
+  </BaseMainContent>
+</BaseLayout>

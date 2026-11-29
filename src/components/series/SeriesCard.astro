@@ -1,0 +1,90 @@
+---
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import { Hash } from "lucide-react";
+
+interface Props {
+  title: string;
+  description: string;
+  image: string | ImageMetadata;
+  href: string;
+  tags: string[];
+  horizontal?: boolean;
+}
+
+const {
+  title,
+  description,
+  image,
+  href,
+  tags,
+  horizontal = false,
+} = Astro.props;
+const imageSrc = typeof image === "string" ? image : image.src;
+const cover = await getImage({ src: image, width: 720, height: 377 });
+---
+
+<a
+  href={href}
+  class="group relative block h-full min-w-0 overflow-hidden rounded-xl border border-white/10 bg-neutral-900 text-white transition-colors hover:border-white/30 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-400 motion-reduce:transition-none"
+>
+  <img
+    src={imageSrc}
+    alt=""
+    loading="lazy"
+    class="pointer-events-none absolute inset-0 h-full w-full scale-110 object-cover opacity-20 blur-xl"
+  />
+
+  <div
+    class:list={[
+      "relative flex h-full min-w-0 flex-col gap-3 p-4",
+      horizontal && "sm:flex-row sm:items-start sm:gap-4",
+    ]}
+  >
+    <img
+      src={cover.src}
+      alt=""
+      width={720}
+      height={377}
+      class:list={[
+        "aspect-[1200/628] w-full rounded-[10px] object-cover",
+        horizontal && "sm:w-[32%] sm:max-w-60 sm:shrink-0",
+      ]}
+      loading="lazy"
+    />
+
+    <div
+      class="flex min-w-0 flex-1 flex-col gap-2.5 py-1 [overflow-wrap:anywhere]"
+    >
+      <h2
+        class="text-2xl leading-snug font-bold transition-colors group-hover:text-green-400"
+      >
+        {title}
+      </h2>
+      <p
+        class:list={[
+          "text-base leading-relaxed whitespace-pre-line text-neutral-200",
+          horizontal && "line-clamp-3",
+        ]}
+      >
+        {description}
+      </p>
+      {
+        tags.length > 0 && (
+          <ul class="m-0 flex list-none flex-wrap gap-2 p-0">
+            {tags.map((tag) => (
+              <li class="inline-flex min-w-0 items-center gap-1 rounded bg-green-200/20 px-1.5 py-0.5 text-xs text-green-100">
+                <Hash
+                  size={12}
+                  className="shrink-0 text-green-300"
+                  aria-hidden="true"
+                />
+                <span>{tag}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</a>

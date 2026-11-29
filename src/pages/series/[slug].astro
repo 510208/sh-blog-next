@@ -1,0 +1,87 @@
+---
+import { Image } from "astro:assets";
+import { markdownToHtml } from "satteri";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import BaseMainContent from "@/layouts/BaseMainContent.astro";
+import Hero from "@/components/content/Home/Hero.astro";
+import { HeroTitle, HeroSubtitle } from "@/components/content/Home/HeroItems";
+import Sidebar from "@/components/Sidebar.astro";
+import SeriesCard from "@/components/series/SeriesCard.astro";
+import { getSeries, seriesPostUrl, type ResolvedSeries } from "@/utils/series";
+import config from "@shConfig";
+import i18n from "@i18n/translation";
+import Key from "@i18n/i18nKey";
+
+export async function getStaticPaths() {
+  return (await getSeries()).map((series) => ({
+    params: { slug: series.slug },
+    props: { series },
+  }));
+}
+interface Props {
+  series: ResolvedSeries;
+}
+const { series } = Astro.props;
+// 介紹只在建置時以 Satteri 編譯一般 Markdown，不載入 MDX 或瀏覽器編譯器。
+const intro = series.intro ? markdownToHtml(series.intro).html : "";
+---
+
+<BaseLayout
+  title={`${series.title} ${config.style.titleSeparator} ${config.title}`}
+  description={series.description}
+  coverImage={series.heroImage}
+>
+  <Hero backgroundImage={series.heroImage} compact>
+    <div slot="left" class="lg:col-span-2">
+      <HeroTitle>{series.title}</HeroTitle>
+      <HeroSubtitle>{series.description}</HeroSubtitle>
+    </div>
+  </Hero>
+  <BaseMainContent>
+    <article class="min-w-0 flex-1 space-y-8" data-pagefind-body>
+      <span class="sr-only" data-pagefind-meta="title">{series.title}</span>
+      <span class="sr-only" data-pagefind-meta="description"
+        >{series.description}</span
+      >
+      <Image
+        src={series.heroImage}
+        alt={series.title}
+        width={1200}
+        height={628}
+        class="aspect-[1200/628] w-full rounded-[10px] object-cover"
+        data-pagefind-meta="image[src], image_alt[alt]"
+      />
+      {
+        intro && (
+          <div
+            class="space-y-4 text-base leading-relaxed [overflow-wrap:anywhere] text-neutral-200 [&_a]:text-green-400 [&_a]:underline [&_blockquote]:border-s-2 [&_blockquote]:border-green-400 [&_blockquote]:ps-4 [&_h1]:text-3xl [&_h2]:text-2xl [&_h3]:text-xl [&_h4]:text-lg [&_h5]:font-bold [&_h6]:font-bold [&_img]:max-w-full [&_li]:my-1 [&_ol]:list-decimal [&_ol]:ps-6 [&_pre]:overflow-x-auto [&_pre]:bg-neutral-900 [&_pre]:p-4 [&_ul]:list-disc [&_ul]:ps-6"
+            set:html={intro}
+          />
+        )
+      }
+      <ol
+        class="m-0 flex list-none flex-col gap-4 p-0"
+        aria-label={i18n(Key.series_articles)}
+        data-pagefind-ignore
+      >
+        {
+          series.posts.map((post) => (
+            <li class="min-w-0">
+              <SeriesCard
+                title={post.data.title}
+                description={post.data.description}
+                image={post.data.heroImage ?? config.style.defaultPostImage}
+                href={seriesPostUrl(post.id, series.slug)}
+                tags={post.data.tags ?? []}
+                horizontal
+              />
+            </li>
+          ))
+        }
+      </ol>
+    </article>
+    <aside class="hidden shrink-0 lg:block lg:w-[300px] xl:w-[380px]">
+      <Sidebar />
+    </aside>
+  </BaseMainContent>
+</BaseLayout>
