@@ -1,65 +1,68 @@
 ---
 import { Button } from "@ui/button.tsx";
 import config from "@shConfig";
+import {
+  Bento,
+  Github,
+  Githubpages,
+  Instagram,
+  Threads,
+  X,
+} from "simple-icons-astro";
 
-const isImageUrl = (str: string): boolean => {
-  return /^\/.*\.(png|jpg|jpeg|gif|svg|webp)$/i.test(str);
+// 新增圖示時，請在此匯入元件並加入對照表；設定檔只需填寫對應的字串名稱。
+const iconMap = {
+  Bento,
+  Github,
+  Githubpages,
+  Instagram,
+  Threads,
+  X,
 };
 
-type LinkItem = (typeof config.footer.links)[number];
-
-const resolvedLinks = config.footer.links.map((link: LinkItem) => {
+const resolvedLinks = config.footer.links.flatMap((link) => {
   const { socialMedia } = link;
+  const IconComponent = Object.hasOwn(iconMap, socialMedia)
+    ? iconMap[socialMedia as keyof typeof iconMap]
+    : undefined;
 
-  if (typeof socialMedia === "string") {
-    if (isImageUrl(socialMedia)) {
-      return {
-        ...link,
-        kind: "image" as const,
-        src: socialMedia,
-        IconComponent: null,
-      };
-    }
+  // 圖片網址可帶有查詢參數或省略副檔名，不以副檔名判斷。
+  const isImageUrl =
+    socialMedia.startsWith("/") ||
+    socialMedia.startsWith("https://") ||
+    socialMedia.startsWith("http://");
 
-    return {
-      ...link,
-      kind: "image" as const,
-      src: socialMedia,
-      IconComponent: null,
-    };
+  if (!IconComponent && !isImageUrl) {
+    console.warn(
+      `[SocialLinks] 未知的圖示名稱「${socialMedia}」，請在 src/components/core/SocialLinks.astro 的 iconMap 加入對應元件。`,
+    );
+    return [];
   }
 
-  return {
-    ...link,
-    kind: "icon" as const,
-    src: "",
-    IconComponent: socialMedia,
-  };
+  return [{ ...link, IconComponent }];
 });
 ---
 
 <div class="flex flex-wrap items-center justify-start gap-4 md:justify-end">
   {
-    resolvedLinks.map(({ socialMedia, url, kind, src, IconComponent }) => (
+    resolvedLinks.map(({ socialMedia, url, IconComponent }) => (
       <Button asChild>
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={
-            typeof socialMedia === "string" ? socialMedia : "social link"
-          }
+          aria-label={socialMedia}
           class="h-6 w-6 text-white"
         >
-          {kind === "image" ? (
+          {IconComponent ? (
+            <IconComponent class="h-6 w-6 transition-all hover:opacity-80" />
+          ) : (
             <img
-              src={src}
+              src={socialMedia}
               alt=""
               class="h-6 w-6 object-contain transition-all hover:opacity-80"
             />
-          ) : IconComponent ? (
-            <IconComponent class="h-6 w-6 transition-all hover:opacity-80" />
-          ) : null}
+          )}
         </a>
       </Button>
     ))
