@@ -41,6 +41,7 @@ For detailed deployment information, refer to [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## ✨ Features
 
+- [x] [Content and image management](CONTENT.md): per-article folders with Front Matter CMS integration (Traditional Chinese guide)
 - [x] [Article series](SERIES.md): manual ordering, multiple series per article, and contextual navigation
 
 - [x] Built on Astro v7

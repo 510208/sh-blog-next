@@ -25,7 +25,7 @@ export default series;
 
 - `slug`、`title`、`description`、`posts` 必填。slug 使用小寫英數字與連字號，例如 `web-design`，不可重複。修改標題不會改變網址。
 - 陣列順序決定總覽卡片順序；`posts` 順序決定閱讀與上下篇順序。
-- 文章 ID 對應 `src/content/blog/` 中的文章，不含副檔名或 `/blog/` 前綴。例如 `using-mdx.mdx` 的 ID 是 `using-mdx`；子資料夾請使用 Astro 產生的完整 ID。
+- 文章 ID 對應 `src/content/blog/` 中的文章資料夾，不含副檔名、尾端的 `/index` 或 `/blog/` 前綴。例如 `using-mdx/index.mdx` 的 ID 是 `using-mdx`；巢狀資料夾請使用 Astro 產生的完整 ID。
 - 同一篇文章可以收錄於多個系列，但不能在同一系列重複收錄。
 - `heroImage` 可填 `public/` 下的圖片網址，例如 `/assets/series/cover.webp`；未填使用網站預設封面。
 - `intro` 是選填的 Markdown 多行字串，使用 Satteri 在建置時轉成 HTML，支援一般 Markdown，並非 MDX。撰寫程式碼圍欄或 LaTeX 等包含反斜線／反引號的文字時，請注意 TypeScript 字串的跳脫規則。

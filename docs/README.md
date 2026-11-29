@@ -43,6 +43,7 @@ pnpm preview
 
 ## ✨ 功能特色
 
+- [x] [文章與圖片管理](CONTENT.md)：每篇文章獨立資料夾，整合 Front Matter CMS
 - [x] [文章系列](SERIES.md)：手動排序、多系列收錄與上下篇導覽
 
 - [x] 基於 Astro v7 打造
