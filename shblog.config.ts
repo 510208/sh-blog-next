@@ -37,6 +37,12 @@ import { defineConfig } from "./src/utils/define-config";
 //   // 頁面設定
 //   //   這些設定會影響網站各個頁面的標題、副標題和頂部背景圖片
 //   pages: {
+//     // 系列資料與文章順序請在 src/data/series.ts 設定
+//     series: {
+//       title: "文章系列",
+//       subTitle: "循著主題與閱讀順序，探索完整的知識旅程。",
+//       heroImage: "/assets/layouts/homepage/samhacker_homepage_background.webp",
+//     },
 //     // 首頁設定
 //     //   首頁通常是網站的入口頁面，這裡可以設定首頁的標題和頂部背景圖片
 //     home: {
