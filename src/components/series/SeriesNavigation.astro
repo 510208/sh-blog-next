@@ -1,6 +1,7 @@
 ---
 import type { ResolvedSeries } from "@/utils/series";
-import { seriesUrl, seriesPostUrl } from "@/utils/series";
+import { seriesUrl } from "@/utils/series";
+import SeriesArticleLink from "./SeriesArticleLink.astro";
 import i18n from "@i18n/translation";
 import Key from "@i18n/i18nKey";
 
@@ -37,6 +38,7 @@ const memberships = series.filter((item) =>
           </select>
         </div>
       )}
+
       {memberships.map((item) => {
         const index = item.posts.findIndex((post) => post.id === postId);
         const previous = item.posts[index - 1];
@@ -60,32 +62,18 @@ const memberships = series.filter((item) =>
             </div>
             <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {previous && (
-                <a
-                  href={seriesPostUrl(previous.id, item.slug)}
-                  data-series-previous
-                  class="block min-w-0 border-s-2 border-white/20 p-3 transition-colors hover:border-green-400 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-green-400"
-                >
-                  <span class="mb-1 block text-sm text-neutral-400">
-                    ← {i18n(Key.series_previous)}
-                  </span>
-                  <span class="[overflow-wrap:anywhere] text-white">
-                    {previous.data.title}
-                  </span>
-                </a>
+                <SeriesArticleLink
+                  post={previous}
+                  seriesSlug={item.slug}
+                  direction="previous"
+                />
               )}
               {next && (
-                <a
-                  href={seriesPostUrl(next.id, item.slug)}
-                  data-series-next
-                  class="block min-w-0 border-e-2 border-white/20 p-3 text-right transition-colors hover:border-green-400 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-green-400 sm:col-start-2"
-                >
-                  <span class="mb-1 block text-sm text-neutral-400">
-                    {i18n(Key.series_next)} →
-                  </span>
-                  <span class="[overflow-wrap:anywhere] text-white">
-                    {next.data.title}
-                  </span>
-                </a>
+                <SeriesArticleLink
+                  post={next}
+                  seriesSlug={item.slug}
+                  direction="next"
+                />
               )}
             </div>
           </section>

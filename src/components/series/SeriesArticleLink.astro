@@ -1,0 +1,57 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { getImage } from "astro:assets";
+import { DEFAULT_POST_IMAGE } from "@/consts";
+import { seriesPostUrl } from "@/utils/series";
+import i18n from "@i18n/translation";
+import Key from "@i18n/i18nKey";
+
+interface Props {
+  post: CollectionEntry<"blog">;
+  seriesSlug: string;
+  direction: "previous" | "next";
+}
+
+const { post, seriesSlug, direction } = Astro.props;
+const next = direction === "next";
+const cover = await getImage({
+  src: post.data.heroImage ?? DEFAULT_POST_IMAGE,
+  width: 640,
+  height: 336,
+});
+---
+
+<a
+  href={seriesPostUrl(post.id, seriesSlug)}
+  data-series-previous={!next || undefined}
+  data-series-next={next || undefined}
+  class:list={[
+    "group relative isolate block min-w-0 overflow-hidden rounded-[0.75rem] bg-emerald-500/10 py-3 transition-colors hover:bg-emerald-500/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-400 motion-reduce:transition-none",
+    next ? "ps-4 pe-8 text-right sm:col-start-2" : "ps-8 pe-4",
+  ]}
+>
+  <!-- 封面僅作裝飾，降低透明度並模糊，避免影響文字及圓角線條的辨識。 -->
+  <img
+    src={cover.src}
+    alt=""
+    width={640}
+    height={336}
+    loading="lazy"
+    class="pointer-events-none absolute inset-0 -z-10 h-full w-full scale-110 object-cover opacity-60 blur-sm transition-opacity group-hover:opacity-20 motion-reduce:transition-none"
+  />
+  <span
+    aria-hidden="true"
+    class:list={[
+      "pointer-events-none absolute inset-y-3 w-1 rounded-[2px] bg-[var(--admonitions-color-tip)]",
+      next ? "end-3" : "start-3",
+    ]}></span>
+  <span
+    class="mb-2 block text-[0.95rem] font-bold tracking-wide text-[var(--admonitions-color-tip)]"
+  >
+    {next ? `${i18n(Key.series_next)} →` : `← ${i18n(Key.series_previous)}`}
+  </span>
+  <span
+    class="block text-base leading-relaxed [overflow-wrap:anywhere] text-slate-200"
+    >{post.data.title}</span
+  >
+</a>
